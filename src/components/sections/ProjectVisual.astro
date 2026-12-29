@@ -1,0 +1,91 @@
+---
+interface Props {
+  image?: string;
+  darkImage?: string;
+  liveUrl?: string | null;
+  title?: string;
+  tech?: string[];
+  compact?: boolean;
+  priority?: boolean;
+}
+
+const {
+  image,
+  darkImage,
+  liveUrl,
+  title = 'Proyecto',
+  tech = [],
+  compact = false,
+  priority = false,
+} = Astro.props;
+
+let hostname = 'ivangonzalez.cloud';
+if (liveUrl) {
+  try {
+    hostname = new URL(liveUrl).hostname.replace(/^www\./, '');
+  } catch {
+    hostname = 'ivangonzalez.cloud';
+  }
+}
+---
+
+<div class={`bg-bg-recessed border border-hairline rounded-xl overflow-hidden browser-frame ${compact ? 'p-2 sm:p-3' : 'p-2.5 sm:p-4'}`}>
+  <div class="flex items-center justify-between gap-3 px-1 pb-2">
+    <div class="flex items-center gap-1.5" aria-hidden="true">
+      <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+    </div>
+    <span class="font-mono text-[10px] text-ink-muted truncate">{hostname}</span>
+  </div>
+
+  {image ? (
+    <div class="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-hairline bg-bg-surface">
+      {darkImage ? (
+        <>
+          <img
+            src={image}
+            alt={`Captura real de ${title} (modo claro)`}
+            width="1280"
+            height="800"
+            loading={priority ? 'eager' : 'lazy'}
+            class="theme-img-light w-full h-full object-cover object-top"
+          />
+          <img
+            src={darkImage}
+            alt={`Captura real de ${title} (modo oscuro)`}
+            width="1280"
+            height="800"
+            loading={priority ? 'eager' : 'lazy'}
+            class="theme-img-dark w-full h-full object-cover object-top"
+          />
+        </>
+      ) : (
+        <img
+          src={image}
+          alt={`Captura real de ${title}`}
+          width="1280"
+          height="800"
+          loading={priority ? 'eager' : 'lazy'}
+          class="w-full h-full object-cover object-top"
+        />
+      )}
+    </div>
+  ) : (
+    <div class="aspect-[16/10] bg-bg-surface border border-hairline rounded-lg p-6 sm:p-8 flex flex-col justify-between">
+      <div class="space-y-2.5">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-accent">Proyecto publicado</p>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-ink-primary leading-tight">{title}</p>
+      </div>
+      {tech.length > 0 && (
+        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-hairline">
+          {tech.slice(0, 5).map((item) => (
+            <span class="font-mono text-[10px] text-ink-secondary bg-bg-subtle px-2.5 py-1 rounded">
+              {item}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+</div>

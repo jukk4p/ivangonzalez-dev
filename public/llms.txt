@@ -1,23 +1,34 @@
-# Iván González - Desarrollador Web Freelance
+# Iván González — Desarrollo Web e Informática
 
-Iván González es un desarrollador web freelance con sede en Sevilla, España, especializado en la creación de aplicaciones web escalables, landing pages optimizadas y soluciones a medida utilizando tecnologías modernas como React, Next.js, Astro y TypeScript.
+Iván González es técnico en informática (SMR) y técnico superior en Desarrollo de Aplicaciones Multiplataforma (DAM) en Sevilla, España. Crea páginas web a medida, aplicaciones prácticas y ofrece soporte informático cercano.
 
-## Información de Contacto y Perfiles
+## Información de Contacto
 
-- **Sitio Web Principal:** https://www.ivangonzalez.cloud
-- **Ubicación:** Sevilla, España (Disponible para proyectos en remoto a nivel global)
+- **Sitio Web:** https://www.ivangonzalez.cloud
+- **Ubicación:** Sevilla, España (presencial en Sevilla y remoto)
+- **Email:** hola@ivangonzalez.cloud
 - **LinkedIn:** https://www.linkedin.com/in/iván-gonzález-ufano-4ba3ab114
-- **GitHub:** https://github.com/jukk4p
 
-## Rutas Clave
+## Rutas Principales
 
-- [Sobre mí](https://www.ivangonzalez.cloud/sobre-mi): Trayectoria profesional, experiencia técnica y filosofía de desarrollo.
-- [Servicios](https://www.ivangonzalez.cloud/servicios): Detalles sobre servicios de desarrollo Frontend/Backend, creación de landing pages, consultoría técnica y optimización de SEO.
-- [Proyectos y Portafolio](https://www.ivangonzalez.cloud/proyectos): Muestrario de trabajos realizados incluyendo aplicaciones web de alta performance y apps móviles.
-- [Contacto](https://www.ivangonzalez.cloud/contacto): Formulario directo para consultas y contratación de servicios freelance.
+- [Inicio](https://www.ivangonzalez.cloud/): Presentación, VengaQR, proyectos destacados, servicios y contacto.
+- [Proyectos](https://www.ivangonzalez.cloud/proyectos): 7 proyectos reales entre productos propios, encargo de cliente y demos.
+- [Servicios](https://www.ivangonzalez.cloud/servicios): Páginas web a medida, puesta en marcha/mantenimiento y soporte informático y sistemas.
+- [Sobre mí](https://www.ivangonzalez.cloud/sobre-mi): Formación oficial (DAM y SMR), herramientas y forma de trabajar.
+- [Contacto](https://www.ivangonzalez.cloud/contacto): Formulario directo y correo.
 
-## Habilidades Técnicas Destacadas
+## Proyectos Destacados
 
-- **Frontend:** React, Next.js, Astro, Tailwind CSS, TypeScript.
-- **Backend:** Node.js, Express, NestJS, APIs RESTful, bases de datos SQL/NoSQL.
-- **Mobile:** Desarrollo nativo Android/Kotlin e integraciones de sistemas.
+- **VengaQR** (marca propia): Soluciones digitales con QR divididas en dos líneas — **Hostelería** (cartas QR, comandas de cocina/barra en vivo y ticket térmico 58/80mm) y **Eventos** (invitaciones digitales con sobre animado, RSVP y galería QR).
+- **TuMejorTarifaLuz** (producto propio): Comparador independiente de tarifas eléctricas con análisis de factura PDF.
+- **AuraContable** (producto propio): Aplicación de facturación y gastos para autónomos.
+- **La Abacería** (cliente real): Web y catálogo gourmet en Coria del Río (Sevilla).
+- **ConhdeHelena** (proyecto propio familiar): Web de artesanía y regalos personalizados en Sevilla compartida con mi mujer.
+- **Venta el Nuevo Trompeta** (demo): Carta digital QR sobre VengaQR.
+- **Boda Gloria & José** (demo): Invitación digital con sobre animado, RSVP y galería QR.
+
+## Stack Técnico
+
+- **Frontend:** Astro, Next.js, React, TypeScript, Tailwind CSS, HTML5 / CSS3.
+- **Backend y Datos:** Node.js, Express, SQLite, PostgreSQL, Drizzle ORM, PocketBase, Supabase, Socket.IO, n8n.
+- **Sistemas y Redes (SMR):** Windows, Linux, redes locales, Docker, dominios y DNS, soporte técnico.

@@ -5,14 +5,13 @@ import Portfolio from '@/components/sections/Portfolio.astro';
 import Footer from '@/components/layout/Footer.astro';
 ---
 
-<Layout title="Proyectos" description="Explora mi ecosistema completo de soluciones digitales y repositorios en GitHub.">
-	<main class="relative min-h-screen">
-		<Navbar />
-		
-        <div class="pt-20">
-            <Portfolio />
-        </div>
-
-		<Footer />
-	</main>
+<Layout
+  title="Proyectos"
+  description="Selección curada de productos SaaS, webs editoriales y experiencias digitales en producción desarrolladas por Iván González."
+>
+  <Navbar />
+  <main class="flex-1">
+    <Portfolio headingTag="h1" />
+  </main>
+  <Footer />
 </Layout>

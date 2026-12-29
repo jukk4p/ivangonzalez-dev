@@ -1,119 +1,132 @@
----
----
+<section class="relative hero-aura overflow-x-clip">
+  <div class="max-w-[1140px] mx-auto px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-24 text-center relative z-10">
+    <!-- Subtle availability pill -->
+    <div class="fade-up inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-bg-surface/80 backdrop-blur-sm text-xs font-medium text-ink-secondary mb-8">
+      <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-[var(--status-ok)] opacity-60 animate-ping"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--status-ok)]"></span>
+      </span>
+      <span>Disponible para proyectos · Sevilla / Remoto</span>
+      <span class="hidden sm:inline-block w-px h-3.5 bg-hairline" aria-hidden="true"></span>
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-ink-primary font-semibold">
+        <img src="/ivan.jpg" alt="" width="18" height="18" class="w-[18px] h-[18px] rounded-full object-cover object-top" />
+        Iván González
+      </span>
+    </div>
 
-<section class="min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-  <div class="text-center z-10 px-4">
-    <h2 id="hero-subtitle" class="text-[11px] md:text-xs font-space-mono mb-12 flex items-center justify-center gap-2 mx-auto opacity-0 translate-y-4">
-      <span class="text-accent">~</span>
-      <span class="text-text-muted">whoami --stack typescript,astro,react</span>
-      <span class="type-caret"></span>
-    </h2>
-
-    <h1 id="hero-title" class="text-7xl md:text-8xl lg:text-[10rem] font-display font-bold tracking-tighter leading-none mb-10 flex justify-center flex-wrap gap-x-4">
-      <span class="inline-block text-white">Iván</span>
-      <span class="inline-block text-accent">González</span>
+    <!-- Centered modern display headline -->
+    <h1 class="fade-up font-display font-extrabold text-[clamp(2.25rem,5.2vw,4.3rem)] leading-[1.09] tracking-[-0.035em] text-ink-primary max-w-4xl mx-auto" style="animation-delay: 40ms">
+      Creo{' '}
+      <span class="hero-code-highlight">páginas web</span>{' '}
+      claras, rápidas y hechas{' '}
+      <span class="relative inline-block text-accent whitespace-nowrap">
+        con cuidado
+        <svg
+          class="absolute -bottom-2 left-0 w-full h-3 text-accent/80 pointer-events-none"
+          viewBox="0 0 220 14"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 10.5C58 2.5 148 1.5 217 9.5"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
     </h1>
 
-    <p id="hero-description" class="mt-8 text-xl md:text-2xl text-text-muted max-w-2xl mx-auto leading-relaxed opacity-0">
-      Creo páginas web sencillas, rápidas y que funcionan bien. <br />
-      Código limpio, sin complicaciones y adaptado a lo que necesita tu negocio.
+    <p class="fade-up mt-7 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl mx-auto" style="animation-delay: 80ms">
+      Soy Iván González, técnico en informática y desarrollador web en Sevilla. Hago webs a medida, proyectos propios como{' '}
+      <a href="#vengaqr" class="text-ink-primary font-semibold hover:text-accent transition-colors underline decoration-accent/40 underline-offset-4">VengaQR</a>
+      {' '}y{' '}
+      <a href="/proyectos/tumejortarifaluz" class="text-ink-primary font-semibold hover:text-accent transition-colors underline decoration-accent/40 underline-offset-4">TuMejorTarifaLuz</a>, y ayudo a pequeños negocios con su presencia online.
     </p>
 
-    <div class="mt-16 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-      <div class="magnetic-wrap">
-        <a
-          href="/contacto"
-          class="hero-btn-primary w-full sm:w-auto max-w-[280px] mx-auto sm:mx-0 px-12 py-5 bg-accent text-bg-deep rounded-xl font-bold uppercase tracking-widest text-[10px] transition-colors shadow-[0_0_20px_rgba(201,161,91,0.2)] text-center block opacity-0 scale-90"
-        >
-          Hablemos de tu idea
-        </a>
-      </div>
-      <div class="magnetic-wrap">
-        <a
-          href="/servicios"
-          class="hero-btn-secondary w-full sm:w-auto max-w-[280px] mx-auto sm:mx-0 px-12 py-5 bg-white/5 border border-white/10 text-white rounded-xl font-bold uppercase tracking-widest text-[10px] transition-colors text-center block opacity-0 scale-90 hover:border-accent/40"
-        >
-          Ver Servicios
-        </a>
-      </div>
+    <!-- Primary CTAs -->
+    <div class="fade-up mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5" style="animation-delay: 120ms">
+      <a
+        href="/contacto"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-hover text-accent-fg rounded-xl text-sm font-semibold transition-all btn-primary-specular"
+      >
+        <span>Hablemos de tu proyecto</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      <a
+        href="#proyectos"
+        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-bg-surface border border-hairline hover:border-hairline-strong text-ink-primary rounded-xl text-sm font-semibold card-elevated"
+      >
+        <span>Ver proyectos</span>
+      </a>
+    </div>
+
+    <!-- Subtle click-to-copy email -->
+    <div class="fade-up mt-5 flex items-center justify-center" style="animation-delay: 150ms">
+      <button
+        id="copy-hero-email"
+        type="button"
+        data-email="hola@ivangonzalez.cloud"
+        class="inline-flex items-center gap-2 text-xs text-ink-muted hover:text-ink-primary transition-colors cursor-pointer group"
+        aria-label="Copiar email hola@ivangonzalez.cloud"
+      >
+        <span>¿Prefieres email?</span>
+        <span class="font-mono text-ink-primary font-medium group-hover:text-accent transition-colors" id="hero-copy-label">
+          hola@ivangonzalez.cloud
+        </span>
+        <svg id="hero-copy-icon" class="w-3.5 h-3.5 text-ink-muted group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+        </svg>
+        <svg id="hero-check-icon" class="w-3.5 h-3.5 text-[var(--status-ok)] hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Compact pill metrics bar (midu.dev inspired) -->
+    <div class="fade-up mt-12 flex justify-center" style="animation-delay: 190ms">
+      <dl class="inline-flex flex-col sm:flex-row items-center divide-y sm:divide-y-0 sm:divide-x divide-hairline rounded-2xl sm:rounded-full border border-hairline bg-bg-surface/85 backdrop-blur-sm px-2 py-2 shadow-sm text-sm">
+        <div class="flex items-center gap-2 px-5 py-1.5">
+          <dt class="font-display font-bold text-accent tabular-nums">7</dt>
+          <dd class="text-ink-secondary text-xs sm:text-[13px] whitespace-nowrap">proyectos publicados</dd>
+        </div>
+        <div class="flex items-center gap-2 px-5 py-1.5">
+          <dt class="font-display font-bold text-accent tabular-nums">&lt; 24h</dt>
+          <dd class="text-ink-secondary text-xs sm:text-[13px] whitespace-nowrap">respuesta directa</dd>
+        </div>
+        <div class="flex items-center gap-2 px-5 py-1.5">
+          <dt class="font-display font-bold text-accent whitespace-nowrap">Sevilla</dt>
+          <dd class="text-ink-secondary text-xs sm:text-[13px] whitespace-nowrap">y remoto</dd>
+        </div>
+      </dl>
     </div>
   </div>
-
-  <script>
-    import { gsap } from 'gsap';
-
-    // Safety net: guarantee the hero is legible even if the entrance
-    // animation never runs (script error, blocked chunk, throttled tab, etc.)
-    const forceVisible = () => {
-      document.querySelectorAll(
-        '#hero-subtitle, #hero-title .char, #hero-description, .hero-btn-primary, .hero-btn-secondary'
-      ).forEach((el) => {
-        (el as HTMLElement).style.opacity = '1';
-        (el as HTMLElement).style.transform = 'none';
-      });
-    };
-    const revealFallback = setTimeout(forceVisible, 2500);
-
-    // 1. Prepare Title for animation (Split chars manually for performance)
-    const title = document.querySelector('#hero-title');
-    if (title) {
-      const words = title.querySelectorAll('span');
-      words.forEach(word => {
-        const chars = word.textContent!.split('');
-        word.innerHTML = chars.map(char => `<span class="char inline-block translate-y-8 opacity-0">${char === ' ' ? '&nbsp;' : char}</span>`).join('');
-      });
-    }
-
-    // 2. Entrance Timeline
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-    tl.to('#hero-subtitle', { opacity: 1, y: 0, duration: 1.2 })
-      .to('.char', { 
-        y: 0, 
-        opacity: 1, 
-        stagger: 0.02, 
-        duration: 1.2,
-      }, "-=0.8")
-      .to('#hero-description', { opacity: 1, duration: 1.2, y: 0 }, "-=0.8")
-      .to('.hero-btn-primary, .hero-btn-secondary', {
-        opacity: 1,
-        scale: 1,
-        stagger: 0.1,
-        duration: 1,
-      }, "-=1")
-      .call(() => clearTimeout(revealFallback));
-
-    // 3. Magnetic Button Effect
-    const magneticWraps = document.querySelectorAll('.magnetic-wrap');
-    magneticWraps.forEach(wrap => {
-      const btn = wrap.querySelector('a');
-      wrap.addEventListener('mousemove', (e: any) => {
-        const { left, top, width, height } = wrap.getBoundingClientRect();
-        const x = e.clientX - (left + width / 2);
-        const y = e.clientY - (top + height / 2);
-        
-        gsap.to(btn, {
-          x: x * 0.15,
-          y: y * 0.15,
-          duration: 0.6,
-          ease: "power2.out"
-        });
-      });
-
-      wrap.addEventListener('mouseleave', () => {
-        gsap.to(btn, {
-          x: 0,
-          y: 0,
-          duration: 1,
-          ease: "power3.out"
-        });
-      });
-    });
-  </script>
-
-  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-20">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7-7v18" />
-    </svg>
-  </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById('copy-hero-email');
+  const copyLabel = document.getElementById('hero-copy-label');
+  const copyIcon = document.getElementById('hero-copy-icon');
+  const checkIcon = document.getElementById('hero-check-icon');
+  let copyTimer: ReturnType<typeof setTimeout> | undefined;
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || 'hola@ivangonzalez.cloud';
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      return;
+    }
+    if (copyLabel) copyLabel.textContent = '¡Copiado!';
+    copyIcon?.classList.add('hidden');
+    checkIcon?.classList.remove('hidden');
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      if (copyLabel) copyLabel.textContent = email;
+      copyIcon?.classList.remove('hidden');
+      checkIcon?.classList.add('hidden');
+    }, 2000);
+  });
+</script>

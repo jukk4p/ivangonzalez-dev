@@ -1,142 +1,254 @@
+export interface ProjectGalleryItem {
+  label: string;
+  light: string;
+  dark?: string;
+  caption?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
+  subtitle?: string;
+  year?: string;
+  group: 'own' | 'web';
+  kind: 'own' | 'client' | 'demo';
+  kindLabel: string;
+  underBrand?: {
+    name: string;
+    line: string;
+    href: string;
+  };
   description: string;
   longDescription: string;
   tech: string[];
-  githubUrl: string;
+  metrics?: string[];
   liveUrl?: string;
+  image?: string;
+  darkImage?: string;
+  gallery?: ProjectGalleryItem[];
   features: string[];
-  category: "web" | "mobile" | "api";
+  category: 'web' | 'mobile' | 'api';
 }
 
 export const projects: Project[] = [
   {
-    slug: "cafe-bar-titi",
-    title: "Cafe Bar Titi - Hostelería Digital",
-    description: "Sistema integral de carta digital con gestión de pedidos y alérgenos en tiempo real.",
-    longDescription: "Transformación digital completa de la experiencia en sala. Esta PWA elimina la fricción en el pedido mediante una arquitectura de alto rendimiento que garantiza tiempos de carga instantáneos. Implementa un sistema inteligente de alérgenos y variantes dinámicas, permitiendo al staff actualizar la oferta al instante y reduciendo costes de impresión y errores manuales.",
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion", "TypeScript"],
-    githubUrl: "https://github.com/jukk4p/CafeBarTiti",
-    liveUrl: "https://bartiti.ivangonzalez.cloud",
-    features: [
-      "Sistema Inteligente de Alérgenos: Seguridad alimentaria integrada por plato.",
-      "Gestión de Stock en Tiempo Real: Actualización inmediata de productos agotados.",
-      "UX de Alta Conversión: Interfaz minimalista optimizada para procesos de pedido rápidos.",
-      "Arquitectura Offline-First: Resiliencia total ante caídas de red en el local."
+    slug: 'vengaqr',
+    title: 'VengaQR — Hostelería y Eventos',
+    subtitle: 'Marca propia · Cartas QR, comandas e invitaciones digitales',
+    year: '2026',
+    group: 'own',
+    kind: 'own',
+    kindLabel: 'Marca propia',
+    description:
+      'Marca propia bajo la que desarrollo dos líneas conectadas por QR: cartas digitales y comandas en vivo para bares y ventas, e invitaciones digitales interactivas para bodas y eventos.',
+    longDescription:
+      'VengaQR es mi marca propia de soluciones digitales basadas en QR, dividida en dos líneas prácticas: por un lado VengaQR Hostelería (cartas QR desde la mesa, comandas en vivo de cocina y barra con Socket.IO, base de datos SQLite por local, 14 alérgenos UE e impresión térmica 58/80mm) y por otro VengaQR Eventos (invitaciones digitales estilo papelería con sobre animado, confirmación RSVP y galería de fotos mediante QR).',
+    tech: ['React 18', 'Node.js 22', 'Express', 'Socket.IO', 'SQLite', 'Tailwind CSS', 'Docker'],
+    metrics: ['Hostelería · Comandas', 'Eventos · Invitaciones', 'Tiempo real · QR'],
+    liveUrl: 'https://vengaqr.es',
+    image: '/projects/vengaqr.webp',
+    gallery: [
+      {
+        label: 'Landing',
+        light: '/projects/vengaqr.webp',
+        caption: 'Landing pública en vengaqr.es con formulario para solicitar demo.',
+      },
+      {
+        label: 'Carta QR',
+        light: '/projects/vengaqr-cliente-light.webp',
+        dark: '/projects/vengaqr-cliente-dark.webp',
+        caption: 'Vista del cliente al escanear el QR: formatos Tapa/Media/Ración, fotos, alérgenos y cuenta en vivo.',
+      },
+      {
+        label: 'Cocina y Barra',
+        light: '/projects/vengaqr-cocina-light.webp',
+        dark: '/projects/vengaqr-cocina-dark.webp',
+        caption: 'Pantalla para cocina y barra filtrada por estación, con aviso sonoro al entrar comandas.',
+      },
+      {
+        label: 'Mesas y Caja',
+        light: '/projects/vengaqr-mesas-light.webp',
+        dark: '/projects/vengaqr-mesas-dark.webp',
+        caption: 'Panel de administración con orden de mesas, confirmación de borrados y pre-cuenta térmica.',
+      },
+      {
+        label: 'Eventos',
+        light: '/projects/boda-gloria-y-jose.webp',
+        caption: 'Línea VengaQR Eventos (bodagloriayjose.vengaqr.es): invitación digital estilo papelería con sobre animado, RSVP y galería QR.',
+      },
     ],
-    category: "web"
-  },
-  {
-    slug: "tumejortarifaluz",
-    title: "TuMejorTarifaLuz Web",
-    description: "Comparador independiente de energía con análisis predictivo de consumo.",
-    longDescription: "Plataforma de asesoría energética diseñada para democratizar el ahorro eléctrico. Mediante el análisis masivo de datos del mercado mayorista (OMIE) y el procesamiento de facturas PDF, el sistema encuentra la tarifa óptima entre más de 100 comercializadoras. Foco absoluto en el rendimiento (100 Lighthouse) y optimización SEO masiva.",
-    tech: ["React", "Next.js", "Chart.js", "Tailwind CSS"],
-    githubUrl: "https://github.com/jukk4p/TuMejorTarifaLuz",
-    liveUrl: "https://tumejortarifaluz.es",
     features: [
-      "Motor de Comparación Independiente: Algoritmo libre de sesgos comerciales.",
-      "Análisis de Factura: Extracción y simulación automática de ahorro.",
-      "Visualización Avanzada de Consumo: Desglose por periodos Punta, Llano y Valle.",
-      "Core Web Vitals Optimizados: Experiencia de usuario ultra-fluida y SEO-ready."
+      'Cada establecimiento funciona con su propia base de datos SQLite independiente y su dirección.',
+      'Actualización al instante entre mesa, cocina/barra y caja mediante WebSocket (Socket.IO).',
+      'Carta con los 14 alérgenos oficiales UE, fotos optimizadas a WebP y formatos Tapa / Media / Ración.',
+      'Impresión de pre-cuenta térmica 58/80mm con logo, dirección y pie personalizable por bar.',
+      'Línea VengaQR Eventos: invitaciones digitales con sobre animado, mapa, RSVP con alergias y galería de fotos con código QR.',
     ],
-    category: "web"
+    category: 'web',
   },
   {
-    slug: "tumejortarifaluz-android",
-    title: "TuMejorTarifaLuz Android",
-    description: "Asistente energético nativo para auditoría de facturas mediante OCR.",
-    longDescription: "Versión móvil nativa que traslada la potencia del comparador al ecosistema Android. Desarrollada íntegramente con Kotlin y Jetpack Compose, destaca por su integración con algoritmos de visión artificial para la extracción inteligente de datos de facturas físicas. El proyecto demuestra el uso de arquitecturas modernas y el procesamiento de datos en movilidad para ofrecer asesoría energética de forma inmediata.",
-    tech: ["Kotlin", "Jetpack Compose", "Vision API", "Coroutines"],
-    githubUrl: "https://github.com/jukk4p/TuMejorTarifaLuz_Kotlin",
+    slug: 'tumejortarifaluz',
+    title: 'TuMejorTarifaLuz',
+    subtitle: 'Comparador independiente de tarifas de luz',
+    year: '2026',
+    group: 'own',
+    kind: 'own',
+    kindLabel: 'Producto propio',
+    description:
+      'Web propia para comparar tarifas eléctricas de forma clara, subir tu factura en PDF y consultar el precio de la luz sin anuncios ni llamadas.',
+    longDescription:
+      'TuMejorTarifaLuz es un proyecto personal pensado para ayudar a entender la factura de la luz y comparar tarifas de distintas comercializadoras con datos claros. Permite subir el PDF de tu factura o meter los datos a mano, ver el desglose por tramos y consultar guías sencillas sin publicidad ni comisiones.',
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'SQLite', 'Gemini AI'],
+    metrics: ['Análisis PDF', 'Carga rápida', 'Guías y blog'],
+    liveUrl: 'https://tumejortarifaluz.es',
+    image: '/projects/tumejortarifaluz.webp',
     features: [
-      "Auditoría Express: Procesamiento de facturas mediante escaneo OCR inteligente para detección de ahorros.",
-      "UI Declarativa Moderna: Interfaz fluida desarrollada con Jetpack Compose y adaptada a Material 3.",
-      "Arquitectura MVVM: Implementación limpia y mantenible siguiendo los estándares modernos de Google.",
-      "Visualización de Mercado: Acceso directo a los precios del pool energético para consulta rápida en movilidad."
+      'Comparador sencillo sin llamadas comerciales ni letra pequeña.',
+      'Lectura de facturas PDF y cálculo estimado de ahorro por consumo real.',
+      'Desglose claro de energía (Punta, Llano y Valle) y potencia contratada.',
+      'Fichas por comercializadora, precio del día y blog de guías prácticas.',
     ],
-    category: "mobile"
+    category: 'web',
   },
   {
-    slug: "auracontable",
-    title: "AuraContable",
-    description: "Solución integral de gestión contable y facturación para PYMEs.",
-    longDescription: "Software de gestión empresarial enfocado en la simplicidad y la potencia. Permite la generación de facturas, control de gastos, gestión de clientes y reportes financieros automáticos bajo una arquitectura escalable y segura.",
-    tech: ["Next.js", "Firebase", "TypeScript", "Tailwind CSS"],
-    githubUrl: "https://github.com/jukk4p/AuraContable",
-    liveUrl: "https://auracontable.ivangonzalez.cloud",
-    features: ["Facturación automatizada", "Gestión de inventario", "Reportes financieros mensuales", "Multi-usuario con roles"],
-    category: "web"
-  },
-  {
-    slug: "con-h-de-helena",
-    title: "ConhdeHelena",
-    description: "Página web de regalos personalizados y artículos exclusivos.",
-    longDescription: "Espacio digital dedicado a la exposición de artesanía y regalos personalizados. El proyecto se centra en la versatilidad del diseño y la presentación premium de productos únicos, optimizando la experiencia de navegación para resaltar cada obra.",
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    githubUrl: "https://github.com/jukk4p/ConhdeHelena",
-    liveUrl: "https://conhdehelena.es",
-    features: ["Galería de productos premium", "Diseño responsive elegante", "Optimización de imágenes", "Navegación intuitiva"],
-    category: "web"
-  },
-  {
-    slug: "hgn-pinturas",
-    title: "HGNPinturas",
-    description: "Plataforma digital para servicios de pintura y reformas integrales.",
-    longDescription: "Solución integral para la gestión y exposición de proyectos de pintura profesional. Permite a comunidades y edificios visualizar presupuestos, ver galerías de trabajos realizados y contactar directamente para servicios de reformas.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS"],
-    githubUrl: "https://github.com/jukk4p/HGNPinturas",
-    liveUrl: "https://hgnpinturas.ivangonzalez.cloud",
-    features: ["Portafolio de proyectos", "Gestión de presupuestos", "Optimización SEO local", "Interfaz administrativa"],
-    category: "web"
-  },
-  {
-    slug: "pulso-odds",
-    title: "PulsoOdds - Sports Analytics",
-    description: "Plataforma avanzada de análisis de apuestas deportivas y seguimiento de cuotas en tiempo real.",
-    longDescription: "Sistema integral de inteligencia deportiva que combina el análisis de datos masivos con una interfaz de usuario de alto rendimiento. PulsoOdds integra un pipeline de automatización robusto con n8n, scraping avanzado de fuentes como Flashscore y una base de datos distribuida en Supabase para ofrecer cuotas, estadísticas y seguimiento de picks en tiempo real con precisión milimétrica.",
-    tech: ["Next.js 16", "Supabase", "n8n", "TypeScript", "Tailwind CSS 4"],
-    githubUrl: "https://github.com/jukk4p/PulsoOdds",
-    liveUrl: "https://pulsoodds.ivangonzalez.cloud/",
+    slug: 'auracontable',
+    title: 'AuraContable',
+    subtitle: 'App de facturación y gastos para autónomos',
+    year: '2026',
+    group: 'own',
+    kind: 'own',
+    kindLabel: 'Producto propio',
+    description:
+      'Proyecto propio de gestión sencilla de facturas, clientes y gastos para autónomos y pequeños negocios.',
+    longDescription:
+      'AuraContable nació para practicar y ofrecer una herramienta clara para llevar facturas, clientes y gastos sin hojas de cálculo liosas. Incluye generación de facturas, seguimiento de cobros y resúmenes visuales por trimestre.',
+    tech: ['Next.js 15', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'NextAuth', 'Stripe', 'Recharts'],
+    metrics: ['Facturación', 'Gastos', 'Panel resumen'],
+    liveUrl: 'https://auracontable.ivangonzalez.cloud',
+    image: '/projects/auracontable.webp',
     features: [
-      "Pipeline de Datos Automatizado: Sincronización batch de cuotas mediante n8n.",
-      "Diccionario Maestro de Equipos: Sistema de mapeo inteligente para normalizar nombres y logos de múltiples fuentes.",
-      "Cálculo de ROI y Yield en Tiempo Real: Dashboard estadístico para el seguimiento profesional de beneficios.",
-      "Arquitectura Serverless: Escalabilidad total con Next.js y Supabase."
+      'Emisión de facturas y listado ordenado con estado de cobro.',
+      'Registro de clientes y control básico de gastos.',
+      'Resumen visual de ingresos y balances por trimestre.',
+      'Acceso con cuenta propia y separación de datos por usuario.',
     ],
-    category: "web"
+    category: 'web',
   },
   {
-    slug: "la-abaceria",
-    title: "La Abacería - Gourmet Experience",
-    description: "Plataforma digital para el sector gourmet que fusiona tradición y modernidad.",
-    longDescription: "Un proyecto que redefine la presencia digital de los comercios tradicionales. La Abacería combina una estética clásica y refinada con tecnologías modernas para ofrecer un escaparate digital de productos gourmet. El foco principal ha sido la experiencia de usuario visual, utilizando transiciones suaves y una tipografía elegante que evoca la calidad de los productos artesanales.",
-    tech: ["Astro", "Tailwind CSS", "GSAP", "TypeScript"],
-    githubUrl: "https://github.com/jukk4p/laabaceria",
-    liveUrl: "https://laabaceriayolandadelgado.es",
+    slug: 'la-abaceria',
+    title: 'La Abacería — Jamones y Gourmet',
+    subtitle: 'Web comercial a medida para cliente · Coria del Río',
+    year: '2026',
+    group: 'web',
+    kind: 'client',
+    kindLabel: 'Cliente',
+    description:
+      'Mi primera web comercial vendida a un cliente real: tienda y catálogo de jamones ibéricos y productos gourmet en Coria del Río (Sevilla).',
+    longDescription:
+      'Encargo real para La Abacería en Coria del Río (Sevilla). La idea era llevar el ambiente y el trato cercano de la tienda física a internet, mostrando sus jamones, paletas y lotes con fotografía cuidada, carga rápida en móvil y encargos directos por WhatsApp.',
+    tech: ['Astro', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'PocketBase'],
+    metrics: ['Encargo real', 'Catálogo ibérico', 'Pedidos WhatsApp'],
+    liveUrl: 'https://laabaceriayolandadelgado.es',
+    image: '/projects/la-abaceria.webp',
     features: [
-      "Diseño Editorial Premium: Estética cuidada inspirada en revistas de alta gastronomía.",
-      "Animaciones Fluídas: Integración de GSAP para una navegación elegante y orgánica.",
-      "Optimización de Catálogo: Gestión eficiente de imágenes de alta resolución para productos gourmet.",
-      "Arquitectura Escalable: Construido sobre Astro para un rendimiento y SEO excepcionales."
+      'Diseño limpio y cálido pensado para transmitir el oficio de la abacería.',
+      'Imágenes optimizadas para que la web cargue rápido incluso desde datos móviles.',
+      'Secciones por categorías (jamones, embutidos, gourmet y lotes).',
+      'Botón directo de encargo y consulta por WhatsApp.',
     ],
-    category: "web"
+    category: 'web',
   },
   {
-    slug: "espacio-reiki",
-    title: "Espacio Reiki - Bienestar Holístico",
-    description: "Sitio web para centro de terapias naturales enfocado en la serenidad.",
-    longDescription: "Desarrollo de una plataforma digital para la promoción de servicios de bienestar y formación en Reiki. El diseño se caracteriza por una paleta de colores suaves y una arquitectura de información que prioriza la calma y la facilidad de navegación, permitiendo a los usuarios conectar con la filosofía del centro de forma orgánica.",
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion", "TypeScript"],
-    githubUrl: "https://github.com/jukk4p/EspacioReiki",
-    liveUrl: "https://espacioreiki.ivangonzalez.cloud/",
+    slug: 'con-h-de-helena',
+    title: 'ConhdeHelena',
+    subtitle: 'Proyecto propio familiar · Regalos personalizados en Sevilla',
+    year: '2026',
+    group: 'own',
+    kind: 'own',
+    kindLabel: 'Proyecto propio',
+    description:
+      'Proyecto propio compartido con mi mujer: ella diseña y prepara los regalos personalizados y cajas de recuerdo en Sevilla, y yo me encargo de la web y la parte técnica.',
+    longDescription:
+      'ConhdeHelena es un proyecto propio familiar en activo en Sevilla. Mi mujer lleva toda la parte creativa y artesanal de los regalos personalizados y cajas de recuerdo hechas a mano, y yo desarrollo y mantengo la web y la parte técnica. Está pensada para que las fotografías luzcan limpias y se puedan consultar piezas y pedir encargos cómodamente desde el móvil.',
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Three.js', 'Tailwind CSS 4'],
+    metrics: ['Proyecto familiar', 'En producción', 'Encargos directos'],
+    liveUrl: 'https://conhdehelena.es',
+    image: '/projects/con-h-de-helena.webp',
     features: [
-      "Interfaz Minimalista: Diseño enfocado en la experiencia de usuario relajante.",
-      "Gestión de Terapias: Catálogo detallado de servicios y técnicas holísticas.",
-      "Optimización de Carga: Rendimiento superior para una navegación sin fricciones.",
-      "Responsive Design: Experiencia fluida en dispositivos móviles y escritorio."
+      'Galería de productos personalizados con estética cuidada.',
+      'Diseño adaptado a móvil para consultar y escribir con comodidad.',
+      'Imágenes optimizadas y navegación clara por categorías.',
     ],
-    category: "web"
-  }
+    category: 'web',
+  },
+  {
+    slug: 'venta-nuevo-trompeta',
+    title: 'Venta el Nuevo Trompeta',
+    subtitle: 'Bajo VengaQR Hostelería · Carta digital QR y comandas',
+    year: '2026',
+    group: 'web',
+    kind: 'demo',
+    kindLabel: 'Demo · VengaQR',
+    underBrand: {
+      name: 'VengaQR',
+      line: 'Hostelería',
+      href: '/proyectos/vengaqr',
+    },
+    description:
+      'Prueba real de VengaQR aplicada a una venta andaluza: carta con 99 platos, precios por Tapa/Media/Ración, alérgenos y modo claro/oscuro.',
+    longDescription:
+      'Ejemplo práctico construido sobre VengaQR para una venta tradicional. Incluye toda la carta separada por categorías, iconos propios en duotono, los 14 alérgenos oficiales de la UE, recorte automático de fotos de platos a WebP y gestión de mesas y cocina.',
+    tech: ['VengaQR', 'React 18', 'Node.js 22', 'Socket.IO', 'SQLite', 'Tailwind CSS'],
+    metrics: ['99 platos', 'Iconos duotono', 'Fotos WebP 4:3'],
+    image: '/projects/venta-nuevo-trompeta-light.webp',
+    darkImage: '/projects/venta-nuevo-trompeta-dark.webp',
+    features: [
+      'Precios ordenados por Tapa, Media y Ración en escritorio y chips claros en móvil.',
+      'Iconos de categoría propios en duotono y los 14 alérgenos oficiales UE.',
+      'Optimizador de fotos de platos desde el móvil con encuadre 4:3 y salida WebP.',
+      'Modo claro y oscuro adaptado a los colores del local.',
+    ],
+    category: 'web',
+  },
+  {
+    slug: 'boda-gloria-y-jose',
+    title: 'Boda Gloria & José — Invitación Digital',
+    subtitle: 'Bajo VengaQR Eventos · Invitación digital y galería QR',
+    year: '2026',
+    group: 'web',
+    kind: 'demo',
+    kindLabel: 'Demo · VengaQR',
+    underBrand: {
+      name: 'VengaQR',
+      line: 'Eventos',
+      href: '/proyectos/vengaqr',
+    },
+    description:
+      'Ejemplo de la línea VengaQR Eventos para compartir por WhatsApp: sobre animado con sello, mapa, confirmación de asistencia y galería con QR.',
+    longDescription:
+      'Invitación digital creada bajo la línea VengaQR Eventos (bodagloriayjose.vengaqr.es) en formato editorial móvil para la boda de Gloria y José en Sevilla. Al abrir el enlace aparece un sobre animado con sello que da paso a los horarios, mapa a la hacienda, formulario de confirmación con alergias y una galería donde los invitados suben fotos usando un QR.',
+    tech: ['HTML5 / CSS3', 'JavaScript', 'Node.js', 'Express', 'n8n', 'Docker'],
+    metrics: ['Sobre animado', 'RSVP + alergias', 'Galería QR'],
+    liveUrl: 'https://bodagloriayjose.vengaqr.es/',
+    image: '/projects/boda-gloria-y-jose.webp',
+    gallery: [
+      {
+        label: 'Invitación abierta',
+        light: '/projects/boda-gloria-y-jose.webp',
+        caption: 'Diseño estilo papelería con acuarela de Hacienda El Triunfo (Sevilla) y música opcional.',
+      },
+      {
+        label: 'Sobre inicial',
+        light: '/projects/boda-gloria-y-jose-sobre.webp',
+        caption: 'Portada animada con sobre en papel crema y sello dorado antes de abrir.',
+      },
+    ],
+    features: [
+      'Portada con sobre animado, sello personalizado y música opcional.',
+      'Horarios, cuenta atrás y enlace directo al mapa de la celebración.',
+      'Confirmación de asistencia (RSVP) con espacio para acompañantes y alergias.',
+      'Código QR para recopilar las fotos y vídeos que hagan los invitados.',
+    ],
+    category: 'web',
+  },
 ];

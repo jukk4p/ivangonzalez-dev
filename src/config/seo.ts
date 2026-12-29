@@ -35,10 +35,9 @@ const siteConfig = {
   name: 'Iván González',
   url: 'https://www.ivangonzalez.cloud',
   ogImage: 'https://www.ivangonzalez.cloud/og-image.jpg',
-  description: 'Desarrollador Web Freelance en Sevilla especializado en Next.js, React y TypeScript. Creación de sitios web a medida, landing pages y soluciones digitales.',
+  description: 'Técnico en informática (SMR) y desarrollador web (DAM) en Sevilla. Páginas web a medida, proyectos propios como VengaQR y soporte técnico cercano.',
   links: {
     linkedin: 'https://www.linkedin.com/in/iván-gonzález-ufano-4ba3ab114',
-    github: 'https://github.com/jukk4p',
   },
 };
 
@@ -79,12 +78,12 @@ export function constructMetadata({
       url: canonicalUrl,
       title,
       description,
-      siteName: 'Iván González | Desarrollador Web Freelance',
+      siteName: 'Iván González | Desarrollo Web e Informática',
       images: [
         {
           url: image,
-          width: 1024,
-          height: 1024,
+          width: 1200,
+          height: 630,
           alt: title,
         },
       ],
@@ -105,34 +104,34 @@ export function constructMetadata({
 
 export const SEO_DATA = {
   home: constructMetadata({
-    title: 'Iván González | Desarrollador Web Freelance Sevilla',
-    description: '¿Buscas un desarrollador web freelance en Sevilla? Especialista en Next.js y React. Proyectos a medida, rápidos y optimizados. ¡Hablemos de tu idea!',
+    title: 'Iván González | Desarrollo Web e Informática en Sevilla',
+    description: 'Técnico en informática (SMR) y desarrollador web (DAM) en Sevilla. Páginas web a medida, proyectos propios como VengaQR y soporte técnico cercano.',
     canonicalUrl: '/',
-    keywords: ['desarrollador web freelance Sevilla', 'Next.js React freelance España', 'programador freelance', 'desarrollo web Sevilla'],
+    keywords: ['desarrollador web Sevilla', 'soporte informático Sevilla', 'Astro Next.js React', 'VengaQR', 'páginas web a medida'],
   }),
   about: constructMetadata({
-    title: 'Sobre mí — Programador Freelance Next.js Sevilla',
-    description: 'Conoce a Iván González, desarrollador web freelance en Sevilla. Especialista en crear soluciones escalables con Next.js, React y TypeScript.',
+    title: 'Sobre mí — Desarrollo Web e Informática en Sevilla',
+    description: 'Conoce a Iván González, técnico superior en DAM, técnico en SMR y desarrollador web en Sevilla.',
     canonicalUrl: '/sobre-mi',
-    keywords: ['programador freelance Next.js Sevilla', 'desarrollador full stack Sevilla', 'sobre Iván González'],
+    keywords: ['Iván González', 'técnico DAM SMR Sevilla', 'desarrollador web Sevilla', 'soporte informático'],
   }),
   projects: constructMetadata({
-    title: 'Proyectos — Portafolio de Desarrollo Web Next.js',
-    description: 'Explora mis proyectos web y aplicaciones móviles. Soluciones a medida con Next.js, React y Kotlin para startups y empresas.',
+    title: 'Proyectos — VengaQR, TuMejorTarifaLuz y Webs a Medida',
+    description: 'Explora mis 7 proyectos reales: proyectos propios como VengaQR, TuMejorTarifaLuz, AuraContable y ConhdeHelena, un cliente real y dos demos bajo VengaQR.',
     canonicalUrl: '/proyectos',
-    keywords: ['proyectos web Next.js portfolio', 'ejemplos desarrollo react', 'apps móviles kotlin'],
+    keywords: ['VengaQR', 'TuMejorTarifaLuz', 'AuraContable', 'ConhdeHelena', 'La Abacería', 'proyectos web Sevilla'],
   }),
   services: constructMetadata({
-    title: 'Desarrollo Web a Medida y Aplicaciones | Servicios',
-    description: 'Servicios profesionales de desarrollo de software: Landing pages, aplicaciones web a medida y APIs robustas. Optimización de rendimiento y SEO técnico.',
+    title: 'Servicios — Páginas Web, Mantenimiento y Soporte Técnico',
+    description: 'Páginas web a medida, puesta en marcha y mantenimiento, y soporte informático y sistemas en Sevilla o remoto.',
     canonicalUrl: '/servicios',
-    keywords: ['desarrollo web a medida', 'creacion landing page profesional', 'desarrollo de software a medida', 'programador backend frontend'],
+    keywords: ['páginas web a medida Sevilla', 'mantenimiento web', 'soporte informático Sevilla', 'redes y sistemas SMR'],
   }),
   contact: constructMetadata({
-    title: 'Contratar Desarrollador Web en Sevilla | Contacto',
-    description: '¿Tienes un proyecto en mente? Contacta con Iván González para contratar desarrollo web profesional en Sevilla. Presupuesto sin compromiso.',
+    title: 'Contacto — Iván González',
+    description: '¿Tienes una idea o necesitas ayuda con tu web? Escríbeme directamente y hablamos sin compromiso.',
     canonicalUrl: '/contacto',
-    keywords: ['contratar desarrollador web Sevilla', 'presupuesto desarrollo web', 'contacto programador freelance'],
+    keywords: ['contacto desarrollador web Sevilla', 'presupuesto página web', 'soporte técnico Sevilla'],
   }),
   legal: constructMetadata({
     title: 'Aviso Legal — Iván González',

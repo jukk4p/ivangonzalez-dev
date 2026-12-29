@@ -25,4 +25,6 @@ export interface FormattedRepo {
   isFork: boolean;
   slug?: string;
   name?: string;
+  image?: string;
+  category?: 'web' | 'mobile' | 'api';
 }

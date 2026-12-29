@@ -2,123 +2,173 @@
 import Layout from '@/layouts/Layout.astro';
 import Navbar from '@/components/layout/Navbar.astro';
 import Footer from '@/components/layout/Footer.astro';
-import Reveal from '@/components/ui/Reveal';
 
-const differentiators = [
+const EDUCATION = [
   {
-    icon: "⚡",
-    title: "Respuesta rápida",
-    text: "Respuesta garantizada en menos de 24h para que tu proyecto no se detenga."
+    level: 'Grado Superior (FP)',
+    title: 'Desarrollo de Aplicaciones Multiplataforma (DAM)',
+    desc: 'Programación, bases de datos, interfaces y desarrollo de aplicaciones web y móviles.',
   },
   {
-    icon: "🚀",
-    title: "Stack moderno",
-    text: "Next.js 16, Tailwind 4 y TypeScript. Código limpio, rápido y fácil de mantener."
+    level: 'Grado Medio (FP)',
+    title: 'Sistemas Microinformáticos y Redes (SMR)',
+    desc: 'Montaje y mantenimiento de equipos, sistemas operativos, redes locales y servicios básicos.',
   },
-  {
-    icon: "📄",
-    title: "Documentación",
-    text: "Entrega con documentación técnica básica incluida para tu total tranquilidad."
-  }
 ];
 
-const skills = ['React', 'Next.js', 'Typescript', 'Tailwind CSS', 'Node.js', 'Kotlin', 'Android', 'Firebase', 'Git', 'UI Design'];
+const STACK_GROUPS = [
+  {
+    title: 'Frontend & Web',
+    items: ['Astro', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'HTML / CSS'],
+  },
+  {
+    title: 'Backend & Datos',
+    items: ['Node.js', 'Express', 'PostgreSQL', 'SQLite', 'Drizzle ORM', 'PocketBase', 'Supabase', 'Socket.IO', 'n8n'],
+  },
+  {
+    title: 'Sistemas y Redes (SMR)',
+    items: ['Windows', 'Linux', 'Redes locales', 'Docker', 'Dominios / DNS', 'Soporte técnico'],
+  },
+];
+
+const PRINCIPLES = [
+  {
+    index: '01',
+    title: 'Trato directo',
+    text: 'Hablas directamente conmigo, sin intermediarios ni tecnicismos innecesarios.',
+  },
+  {
+    index: '02',
+    title: 'Sin complicar las cosas',
+    text: 'Prefiero una solución clara y que funcione bien antes que añadir complejidad que no hace falta.',
+  },
+  {
+    index: '03',
+    title: 'Cuidado en los detalles',
+    text: 'Sigo aprendiendo en cada proyecto y pongo el mismo mimo en un ajuste pequeño que en una web entera.',
+  },
+];
 ---
 
-<Layout title="Sobre mí" description="Conoce a Iván González, desarrollador web freelance especializado en arquitecturas modernas y soluciones escalables.">
-	<main class="relative min-h-screen">
-		<Navbar />
-		
-		<Reveal client:load>
-            <section class="pt-32 pb-20 container mx-auto px-4">
-              <div class="max-w-4xl mx-auto">
-                <span class="block font-space-mono text-xs text-text-muted mb-4 tracking-wide">
-                  <span class="text-accent/70">00</span> <span class="text-text-muted/40">//</span> sobre-mi.astro
-                </span>
-                <h2 class="text-4xl md:text-6xl font-display font-bold mb-12">
-                  Sobre mí
-                </h2>
-    
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start mt-8">
-                  <div class="md:col-span-1">
-                    <div class="aspect-square bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center relative overflow-hidden group shadow-[0_0_20px_rgba(201,161,91,0.1)]">
-                       <img 
-                        src="/ivan.jpg" 
-                        alt="Iván González" 
-                        class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                       />
-                       <div class="absolute inset-0 border-2 border-accent/20 rounded-2xl pointer-events-none"></div>
-                    </div>
-                  </div>
-    
-                  <div class="md:col-span-2 text-text-muted space-y-6 text-lg leading-relaxed">
-                    <p>
-                      Soy <span class="text-white font-bold">Iván González</span>, desarrollador web freelance enfocado en crear soluciones digitales que impulsan negocios. Mi objetivo es simple: transformar tus ideas en productos tecnológicos <span class="text-white font-bold">robustos, escalables y visualmente impactantes</span>.
-                    </p>
-                    <p>
-                      No solo escribo código; me involucro en la arquitectura y la experiencia de usuario para asegurar que cada sitio o app que entrego aporte un valor real. Me especializo en el ecosistema de <strong>Next.js, React y Kotlin</strong>, herramientas que me permiten ofrecer resultados de alto nivel en plazos competitivos.
-                    </p>
-                    <p>
-                      Trabajar conmigo significa tener comunicación directa, transparencia en los procesos y un compromiso absoluto con la calidad del resultado final. Estoy listo para ayudarte a dar el siguiente gran paso tecnológico.
-                    </p>
-                    
-                    <div class="pt-4">
-                      <a 
-                        href="/proyectos" 
-                        class="inline-flex items-center gap-2 text-accent font-bold hover:gap-4 transition-all"
-                      >
-                        Ver mis proyectos <span>→</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-    
-                <div class="mt-24">
-                  <h3 class="text-2xl font-display font-bold mb-10 text-white">Mi Stack Tecnológico</h3>
-                  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                    {skills.map((skill) => (
-                      <div class="bg-white/5 border border-white/10 p-4 rounded-xl text-center group hover:border-accent transition-all">
-                        <span class="text-sm font-space-mono text-text-muted group-hover:text-accent transition-colors">{skill}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-    
-                <div class="mt-24 p-8 bg-white/5 border border-white/10 rounded-2xl">
-                  <h3 class="text-2xl font-display font-bold mb-6 text-white text-center">¿Por qué trabajar conmigo?</h3>
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {differentiators.map((diff) => (
-                      <div class="text-center flex flex-col items-center">
-                        <div class="text-accent mb-4 w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                          {diff.title === "Respuesta rápida" && (
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                          )}
-                          {diff.title === "Stack moderno" && (
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                          )}
-                          {diff.title === "Documentación" && (
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                          )}
-                        </div>
-                        <h4 class="font-bold text-white mb-2">{diff.title}</h4>
-                        <p class="text-sm text-text-muted">{diff.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-    
-                <div class="mt-20 text-center">
-                   <a 
-                    href="/contacto" 
-                    class="inline-block px-12 py-4 bg-accent text-bg-deep font-bold uppercase tracking-widest rounded-lg hover:bg-accent-hover transition-all shadow-[0_0_20px_rgba(201,161,91,0.2)]"
-                  >
-                    ¿Hablamos?
-                  </a>
-                </div>
-              </div>
-            </section>
-          </Reveal>
+<Layout
+  title="Sobre mí"
+  description="Conoce a Iván González, técnico superior en DAM, técnico en SMR y desarrollador web en Sevilla."
+>
+  <Navbar />
+  <main class="flex-1">
+    <section class="max-w-[1140px] mx-auto px-5 sm:px-8 pt-12 pb-16 md:pt-16 md:pb-24">
+      <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-3">Sobre mí</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink-primary max-w-3xl mb-12">
+        Construyendo webs y proyectos reales, <span class="text-accent">paso a paso.</span>
+      </h1>
 
-		<Footer />
-	</main>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+        <div class="md:col-span-4 space-y-3">
+          <div class="inline-block bg-bg-surface p-2.5 rounded-2xl border border-hairline card-elevated">
+            <img
+              src="/ivan.jpg"
+              alt="Iván González"
+              width="224"
+              height="224"
+              class="w-48 h-48 sm:w-56 sm:h-56 rounded-xl object-cover object-top"
+            />
+          </div>
+          <p class="font-mono text-xs text-ink-muted pl-1">Iván González · Sevilla, España</p>
+        </div>
+
+        <div class="md:col-span-8 space-y-5 text-base sm:text-[17px] text-ink-secondary leading-relaxed max-w-2xl">
+          <p>
+            Soy <strong class="font-semibold text-ink-primary">Iván González</strong>, técnico en informática y desarrollador web afincado en Sevilla. Llevo poco tiempo en esto, pero me lo tomo en serio y aprendo construyendo proyectos reales que funcionan de verdad.
+          </p>
+          <p>
+            Tengo formación en <strong class="font-semibold text-ink-primary">Sistemas Microinformáticos y Redes (SMR)</strong> y en <strong class="font-semibold text-ink-primary">Desarrollo de Aplicaciones Multiplataforma (DAM)</strong>. Eso me permite tanto hacer páginas web con Astro, React o Next.js como echar una mano con temas prácticos de equipos, redes, dominios o despliegue.
+          </p>
+          <p>
+            En esta web tienes mis proyectos propios (<a href="/proyectos/vengaqr" class="text-accent font-semibold hover:underline">VengaQR</a>, <a href="/proyectos/tumejortarifaluz" class="text-accent font-semibold hover:underline">TuMejorTarifaLuz</a>, <a href="/proyectos/auracontable" class="text-accent font-semibold hover:underline">AuraContable</a> y <a href="/proyectos/con-h-de-helena" class="text-accent font-semibold hover:underline">ConhdeHelena</a>, compartido con mi mujer), mi primera web vendida a un cliente real (<a href="/proyectos/la-abaceria" class="text-accent font-semibold hover:underline">La Abacería</a>) y los casos de VengaQR.
+          </p>
+
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <a
+              href="/proyectos"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors group"
+            >
+              <span>Ver los 7 proyectos</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="/contacto"
+              class="inline-flex items-center px-5 py-2.5 bg-accent hover:bg-accent-hover text-accent-fg rounded-xl text-sm font-semibold transition-colors btn-primary-specular"
+            >
+              Hablemos
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Formación oficial */}
+      <div class="mt-16 md:mt-20 pt-12 border-t border-hairline">
+        <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Formación</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink-primary mb-8">
+          Titulación oficial
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {EDUCATION.map((item) => (
+            <div class="bg-bg-surface border border-hairline rounded-2xl p-6 sm:p-7 card-elevated space-y-2.5">
+              <span class="inline-block font-mono text-[11px] font-semibold text-accent bg-accent-soft px-2.5 py-0.5 rounded-full">
+                {item.level}
+              </span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink-primary leading-snug">
+                {item.title}
+              </h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-14 pt-12 border-t border-hairline">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink-primary mb-8">
+          Herramientas y conocimientos
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {STACK_GROUPS.map((group) => (
+            <div class="bg-bg-surface border border-hairline rounded-2xl p-6 card-elevated">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-accent mb-4">
+                {group.title}
+              </h3>
+              <ul class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li class="font-mono text-xs text-ink-primary bg-bg-subtle px-2.5 py-1 rounded-md">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div
+        data-reveal
+        class="mt-12 bg-bg-surface border border-hairline rounded-2xl p-8 sm:p-10 card-elevated"
+      >
+        <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-2">Forma de trabajar</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink-primary mb-8">
+          Cómo trabajo
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-hairline">
+          {PRINCIPLES.map((item) => (
+            <div class="space-y-2">
+              <span class="font-mono text-xs font-semibold text-accent bg-accent-soft px-2.5 py-1 rounded-lg inline-block">
+                {item.index}
+              </span>
+              <h3 class="font-display text-base font-bold text-ink-primary pt-1">{item.title}</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
 </Layout>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '@/components/layout/Navbar.astro';
 import Hero from '@/components/sections/Hero.astro';
+import VengaQRSpotlight from '@/components/sections/VengaQRSpotlight.astro';
 import Portfolio from '@/components/sections/Portfolio.astro';
 import Services from '@/components/sections/Services.astro';
 import Contact from '@/components/sections/Contact';
@@ -16,7 +17,7 @@ const schema = {
       "@type": "Person",
       "@id": "https://www.ivangonzalez.cloud/#person",
       "name": "Iván González",
-      "jobTitle": "Desarrollador Web Freelance",
+      "jobTitle": "Técnico en informática y desarrollador web",
       "url": "https://www.ivangonzalez.cloud",
       "image": "https://www.ivangonzalez.cloud/ivan.jpg",
       "address": {
@@ -26,19 +27,17 @@ const schema = {
         "addressCountry": "España"
       },
       "sameAs": [
-        "https://www.linkedin.com/in/iván-gonzález-ufano-4ba3ab114",
-        "https://github.com/jukk4p",
-        "https://twitter.com/IvanGonzalezU"
+        "https://www.linkedin.com/in/iván-gonzález-ufano-4ba3ab114"
       ]
     },
     {
       "@type": "ProfessionalService",
       "@id": "https://www.ivangonzalez.cloud/#service",
-      "name": "Iván González | Desarrollador Web Freelance",
+      "name": "Iván González | Desarrollo Web e Informática",
       "url": "https://www.ivangonzalez.cloud",
       "logo": "https://www.ivangonzalez.cloud/favicon.png",
       "image": "https://www.ivangonzalez.cloud/ivan.jpg",
-      "description": "Desarrollador Web Freelance en Sevilla especializado en Next.js, React y TypeScript. Creación de sitios web a medida, landing pages y soluciones digitales.",
+      "description": "Técnico en informática (SMR) y desarrollador web (DAM) en Sevilla. Páginas web a medida, proyectos propios como VengaQR y soporte técnico cercano.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Sevilla",
@@ -51,19 +50,14 @@ const schema = {
 };
 ---
 
-
 <Layout schema={schema}>
-	<main class="relative min-h-screen">
-		<Navbar />
-		
-		<Hero />
-		
-        <Portfolio limit={3} />
-
-		<Services />
-		
-        <Contact client:visible />
-
-		<Footer />
-	</main>
+  <Navbar />
+  <main class="flex-1">
+    <Hero />
+    <VengaQRSpotlight />
+    <Portfolio limit={3} sectionIndex="02" />
+    <Services sectionIndex="03" />
+    <Contact client:visible sectionIndex="04" />
+  </main>
+  <Footer />
 </Layout>

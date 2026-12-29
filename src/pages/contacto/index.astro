@@ -5,14 +5,13 @@ import Contact from '@/components/sections/Contact';
 import Footer from '@/components/layout/Footer.astro';
 ---
 
-<Layout title="Contacto" description="¿Tienes un proyecto en mente? Contacta conmigo para hablar sobre desarrollo web, arquitectura cloud o consultoría técnica.">
-	<main class="relative min-h-screen">
-		<Navbar />
-		
-		<div class="pt-24 min-h-[80vh] flex items-center">
-            <Contact client:load />
-        </div>
-
-		<Footer />
-	</main>
+<Layout
+  title="Contacto"
+  description="¿Tienes un proyecto en mente? Contacta conmigo para hablar sobre desarrollo web, arquitectura cloud o consultoría técnica."
+>
+  <Navbar />
+  <main class="flex-1">
+    <Contact client:load isPage={true} />
+  </main>
+  <Footer hideCta={true} />
 </Layout>

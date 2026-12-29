@@ -2,141 +2,159 @@
 import '../styles/globals.css';
 import { SEO_DATA } from '@/config/seo';
 import CookieBanner from '@/components/ui/CookieBanner';
-import BackgroundGrid from '@/components/ui/BackgroundGrid.astro';
-import EditorGutter from '@/components/ui/EditorGutter.astro';
-import CustomCursor from '@/components/ui/CustomCursor.astro';
 
 interface Props {
 	title?: string;
     description?: string;
-    schema?: any;
+    schema?: Record<string, unknown>;
 }
 
 const { title, description, schema } = Astro.props;
 
-const seo = title ? { ...SEO_DATA.home, title: `${title} | Ivan Gonzalez` } : SEO_DATA.home;
+const seo = title ? { ...SEO_DATA.home, title: `${title} | Iván González` } : SEO_DATA.home;
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png" href="/favicon.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#060B14" id="theme-color-meta" />
 		<title>{seo.title}</title>
-        <meta name="description" content={description || seo.description} />
-        
-        {/* Canonical URL */}
-        <link rel="canonical" href={seo.alternates?.canonical ? new URL(seo.alternates.canonical, Astro.site).href : Astro.url.href} />
-        
-        {/* Robots */}
-        <meta name="robots" content={seo.robots ? `${seo.robots.index ? 'index' : 'noindex'}, ${seo.robots.follow ? 'follow' : 'nofollow'}` : 'index, follow'} />
+		<meta name="description" content={description || seo.description} />
 
-        {/* Open Graph */}
-        {seo.openGraph && (
-            <>
-                <meta property="og:type" content={seo.openGraph.type} />
-                <meta property="og:locale" content={seo.openGraph.locale} />
-                <meta property="og:url" content={seo.openGraph.url} />
-                <meta property="og:title" content={seo.openGraph.title} />
-                <meta property="og:description" content={seo.openGraph.description} />
-                <meta property="og:site_name" content={seo.openGraph.siteName} />
-                {seo.openGraph.images.map(image => (
-                    <meta property="og:image" content={image.url} />
-                ))}
-            </>
-        )}
+		<script is:inline>
+			(function() {
+				var theme = 'dark';
+				try {
+					var stored = localStorage.getItem('ig-theme');
+					if (stored === 'dark' || stored === 'light') {
+						theme = stored;
+					} else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+						theme = 'light';
+					}
+				} catch (e) {}
+				document.documentElement.dataset.theme = theme;
+				var meta = document.getElementById('theme-color-meta');
+				if (meta) meta.setAttribute('content', theme === 'dark' ? '#060B14' : '#F8FAFC');
+				if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.classList.add('js-ready');
+				}
+			})();
+		</script>
 
-        {/* Twitter */}
-        {seo.twitter && (
-            <>
-                <meta name="twitter:card" content={seo.twitter.card} />
-                <meta name="twitter:title" content={seo.twitter.title} />
-                <meta name="twitter:description" content={seo.twitter.description} />
-                {seo.twitter.images.map(image => (
-                    <meta name="twitter:image" content={image} />
-                ))}
-                <meta name="twitter:creator" content={seo.twitter.creator} />
-            </>
-        )}
-        <!-- Google Fonts: Carga Asíncrona Pro para 95+ Score -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&display=swap" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'" />
-        
-        <!-- Google Tag Manager: Carga diferida extendida -->
-        <script is:inline>
-            function loadGTM() {
-                if (window.gtmLoaded) return;
-                window.gtmLoaded = true;
-                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','GTM-525XZN8J');
-            }
+		<link rel="canonical" href={seo.alternates?.canonical ? new URL(seo.alternates.canonical, Astro.site).href : Astro.url.href} />
+		<meta name="robots" content={seo.robots ? `${seo.robots.index ? 'index' : 'noindex'}, ${seo.robots.follow ? 'follow' : 'nofollow'}` : 'index, follow'} />
 
-            // Cargamos GTM con 5s de delay o al primer scroll/movimiento
-            const gtmTimeout = setTimeout(loadGTM, 5000);
-            function triggerGTM() {
-                loadGTM();
-                clearTimeout(gtmTimeout);
-                window.removeEventListener('scroll', triggerGTM);
-                window.removeEventListener('mousemove', triggerGTM);
-                window.removeEventListener('touchstart', triggerGTM);
-            }
-            window.addEventListener('scroll', triggerGTM, { passive: true });
-            window.addEventListener('mousemove', triggerGTM, { passive: true });
-            window.addEventListener('touchstart', triggerGTM, { passive: true });
-        </script>
-        {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+		{seo.openGraph && (
+			<>
+				<meta property="og:type" content={seo.openGraph.type} />
+				<meta property="og:locale" content={seo.openGraph.locale} />
+				<meta property="og:url" content={seo.alternates?.canonical ? new URL(seo.alternates.canonical, Astro.site).href : Astro.url.href} />
+				<meta property="og:title" content={seo.title} />
+				<meta property="og:description" content={description || seo.description} />
+				<meta property="og:site_name" content={seo.openGraph.siteName} />
+				{seo.openGraph.images.map(image => (
+					<>
+						<meta property="og:image" content={image.url} />
+						<meta property="og:image:width" content={String(image.width)} />
+						<meta property="og:image:height" content={String(image.height)} />
+						<meta property="og:image:alt" content={seo.title} />
+					</>
+				))}
+			</>
+		)}
+
+		{seo.twitter && (
+			<>
+				<meta name="twitter:card" content={seo.twitter.card} />
+				<meta name="twitter:title" content={seo.title} />
+				<meta name="twitter:description" content={description || seo.description} />
+				{seo.twitter.images.map(image => (
+					<meta name="twitter:image" content={image} />
+				))}
+				<meta name="twitter:creator" content={seo.twitter.creator} />
+			</>
+		)}
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+		/>
+
+		<script is:inline>
+			function loadGTM() {
+				if (window.gtmLoaded) return;
+				window.gtmLoaded = true;
+				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','dataLayer','GTM-525XZN8J');
+			}
+
+			const gtmTimeout = setTimeout(loadGTM, 5000);
+			function triggerGTM() {
+				loadGTM();
+				clearTimeout(gtmTimeout);
+				window.removeEventListener('scroll', triggerGTM);
+				window.removeEventListener('mousemove', triggerGTM);
+				window.removeEventListener('touchstart', triggerGTM);
+			}
+			window.addEventListener('scroll', triggerGTM, { passive: true });
+			window.addEventListener('mousemove', triggerGTM, { passive: true });
+			window.addEventListener('touchstart', triggerGTM, { passive: true });
+		</script>
+		{schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
 	</head>
-	<body class="font-inter antialiased bg-bg-deep text-text-main">
-        <!-- Google Tag Manager (noscript) -->
-        <noscript>
-            <iframe
-              src="https://www.googletagmanager.com/ns.html?id=GTM-525XZN8J"
-              height="0"
-              width="0"
-              style="display:none;visibility:hidden"
-            ></iframe>
-        </noscript>
-
-        <BackgroundGrid />
-        <EditorGutter />
-        <CustomCursor />
+	<body class="font-sans antialiased bg-bg-canvas text-ink-primary min-h-screen flex flex-col">
+		<noscript>
+			<iframe
+				src="https://www.googletagmanager.com/ns.html?id=GTM-525XZN8J"
+				height="0"
+				width="0"
+				style="display:none;visibility:hidden"
+			></iframe>
+		</noscript>
 
 		<slot />
 
-        <CookieBanner client:idle />
+		<CookieBanner client:idle />
 
-        <script>
-          import { gsap } from 'gsap';
-          import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-          gsap.registerPlugin(ScrollTrigger);
-
-          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-          if (!reduceMotion) {
-            import('lenis').then(({ default: Lenis }) => {
-              const lenis = new Lenis({
-                duration: 1.1,
-                easing: (t: number) => 1 - Math.pow(1 - t, 3),
-              });
-
-              lenis.on('scroll', ScrollTrigger.update);
-
-              gsap.ticker.add((time) => {
-                lenis.raf(time * 1000);
-              });
-              gsap.ticker.lagSmoothing(0);
-            });
-          }
-        </script>
+		<script is:inline>
+			(function() {
+				const els = document.querySelectorAll('[data-reveal]');
+				if (!els.length) return;
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+					els.forEach(function(el) { el.classList.add('is-visible'); });
+					return;
+				}
+				const observer = new IntersectionObserver(function(entries) {
+					entries.forEach(function(entry) {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('is-visible');
+							observer.unobserve(entry.target);
+						}
+					});
+				}, { rootMargin: '0px 0px -40px 0px', threshold: 0.06 });
+				els.forEach(function(el) { observer.observe(el); });
+				setTimeout(function() {
+					els.forEach(function(el) {
+						const rect = el.getBoundingClientRect();
+						if (rect.top < window.innerHeight + 80) {
+							el.classList.add('is-visible');
+						}
+					});
+				}, 1100);
+			})();
+		</script>
 	</body>
 </html>
-
-

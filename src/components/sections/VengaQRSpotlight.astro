@@ -1,0 +1,224 @@
+---
+import { projects } from '@/data/projects';
+
+const vengaqr = projects.find((p) => p.slug === 'vengaqr')!;
+const gallery = vengaqr.gallery || [];
+---
+
+<section id="vengaqr" class="max-w-[1140px] mx-auto px-5 sm:px-8 py-14 md:py-20 border-t border-hairline">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10" data-reveal>
+    <div>
+      <p class="inline-flex items-center gap-2 text-xs font-semibold text-accent tracking-wide mb-2.5">
+        <span class="font-mono opacity-80">01</span>
+        <span>Marca propia</span>
+      </p>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.12] text-ink-primary">
+        VengaQR: <span class="text-accent">hostelería y eventos</span> con QR
+      </h2>
+    </div>
+    <a
+      href="https://vengaqr.es"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted hover:text-accent transition-colors whitespace-nowrap shrink-0"
+    >
+      <span>vengaqr.es</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div
+    data-reveal
+    class="bg-bg-surface border border-hairline rounded-2xl p-6 sm:p-8 lg:p-10 card-elevated"
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="lg:col-span-4 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-accent bg-accent-soft px-3 py-1 rounded-full w-fit">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Marca propia · 2 líneas activas</span>
+          </div>
+
+          <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+            Reúno bajo VengaQR dos soluciones prácticas basadas en QR: cartas digitales con comandas en vivo para bares y ventas, e invitaciones digitales interactivas para bodas y eventos.
+          </p>
+
+          <div class="space-y-2.5 pt-1">
+            <a
+              href="/proyectos/venta-nuevo-trompeta"
+              class="group block rounded-xl border border-hairline bg-bg-subtle/60 hover:border-accent/40 hover:bg-accent-soft/40 p-3.5 transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-display text-sm font-bold text-ink-primary group-hover:text-accent transition-colors">
+                  Hostelería
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-accent">Ver caso &rarr;</span>
+              </div>
+              <p class="text-xs text-ink-secondary leading-relaxed">
+                Cartas QR, comandas en cocina/barra y ticket 80mm · <span class="text-ink-primary font-medium">Venta el Nuevo Trompeta</span>
+              </p>
+            </a>
+
+            <a
+              href="/proyectos/boda-gloria-y-jose"
+              class="group block rounded-xl border border-hairline bg-bg-subtle/60 hover:border-accent/40 hover:bg-accent-soft/40 p-3.5 transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-display text-sm font-bold text-ink-primary group-hover:text-accent transition-colors">
+                  Eventos
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-accent">Ver caso &rarr;</span>
+              </div>
+              <p class="text-xs text-ink-secondary leading-relaxed">
+                Invitaciones digitales con sobre, RSVP y galería QR · <span class="text-ink-primary font-medium">Boda Gloria &amp; José</span>
+              </p>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            {vengaqr.tech.slice(0, 5).map((item) => (
+              <span class="font-mono text-[11px] text-ink-secondary bg-bg-subtle px-2.5 py-1 rounded-md">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="/proyectos/vengaqr"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-hover text-accent-fg rounded-xl text-sm font-semibold transition-colors btn-primary-specular"
+          >
+            <span>Ver marca VengaQR</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="https://vengaqr.es"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-bg-subtle hover:bg-hairline text-ink-primary rounded-xl text-sm font-semibold transition-colors"
+          >
+            <span>Visitar web</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-4">
+        <div
+          class="flex flex-wrap items-center gap-1.5 p-1 bg-bg-subtle border border-hairline rounded-xl w-fit"
+          role="tablist"
+          aria-label="Vistas reales de VengaQR"
+        >
+          {gallery.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-vengaqr-tab={idx}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class={`vengaqr-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                idx === 0
+                  ? 'bg-accent text-accent-fg shadow-sm'
+                  : 'text-ink-muted hover:text-ink-primary'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="bg-bg-recessed border border-hairline rounded-xl p-2.5 sm:p-3.5 browser-frame">
+          <div class="flex items-center justify-between gap-3 px-1 pb-2.5">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+            </div>
+            <span class="font-mono text-[10px] text-ink-muted truncate" id="vengaqr-stage-url">
+              vengaqr.es
+            </span>
+          </div>
+
+          <div class="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-hairline bg-bg-surface">
+            {gallery.map((item, idx) => (
+              <div
+                data-vengaqr-panel={idx}
+                class={`vengaqr-panel absolute inset-0 transition-opacity duration-300 ${
+                  idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
+                }`}
+              >
+                {item.dark ? (
+                  <>
+                    <img
+                      src={item.light}
+                      alt={`VengaQR — ${item.label} (modo claro)`}
+                      width="1280"
+                      height="800"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="theme-img-light w-full h-full object-cover object-top"
+                    />
+                    <img
+                      src={item.dark}
+                      alt={`VengaQR — ${item.label} (modo oscuro)`}
+                      width="1280"
+                      height="800"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      class="theme-img-dark w-full h-full object-cover object-top"
+                    />
+                  </>
+                ) : (
+                  <img
+                    src={item.light}
+                    alt={`VengaQR — ${item.label}`}
+                    width="1280"
+                    height="800"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    class="w-full h-full object-cover object-top"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p id="vengaqr-stage-caption" class="text-xs text-ink-muted leading-relaxed px-1">
+          {gallery[0]?.caption}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ urls: ['vengaqr.es', 'vengaqr.es/b/bar-la-plaza/t/mesa-3', 'vengaqr.es/b/bar-la-plaza/cocina', 'vengaqr.es/b/bar-la-plaza/admin', 'bodagloriayjose.vengaqr.es'], captions: gallery.map((g) => g.caption || '') }}>
+  const tabs = document.querySelectorAll('.vengaqr-tab-btn');
+  const panels = document.querySelectorAll('.vengaqr-panel');
+  const urlEl = document.getElementById('vengaqr-stage-url');
+  const capEl = document.getElementById('vengaqr-stage-caption');
+
+  tabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-vengaqr-tab') || 0);
+
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-accent', active);
+        t.classList.toggle('text-accent-fg', active);
+        t.classList.toggle('shadow-sm', active);
+        t.classList.toggle('text-ink-muted', !active);
+      });
+
+      panels.forEach((p, i) => {
+        const active = i === idx;
+        p.classList.toggle('opacity-100', active);
+        p.classList.toggle('z-10', active);
+        p.classList.toggle('opacity-0', !active);
+        p.classList.toggle('pointer-events-none', !active);
+        p.classList.toggle('z-0', !active);
+      });
+
+      if (urlEl && urls[idx]) urlEl.textContent = urls[idx];
+      if (capEl && captions[idx]) capEl.textContent = captions[idx];
+    });
+  });
+</script>

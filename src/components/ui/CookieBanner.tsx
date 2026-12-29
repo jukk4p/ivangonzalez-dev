@@ -7,11 +7,27 @@ export default function CookieBanner() {
 
   useEffect(() => {
     const consent = localStorage.getItem('cookie-consent');
-    if (!consent) {
-      // Small delay for better UX
-      const timer = setTimeout(() => setShowBanner(true), 2000);
-      return () => clearTimeout(timer);
-    }
+    if (consent) return;
+
+    const reveal = () => setShowBanner(true);
+    const onScroll = () => {
+      if (window.scrollY > 120) {
+        reveal();
+        window.removeEventListener('scroll', onScroll);
+        clearTimeout(timer);
+      }
+    };
+
+    const timer = setTimeout(() => {
+      reveal();
+      window.removeEventListener('scroll', onScroll);
+    }, 5000);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const acceptCookies = () => {
@@ -27,41 +43,33 @@ export default function CookieBanner() {
   if (!showBanner) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:max-w-md z-[100] animate-fade-in-up">
-      <div className="bg-bg-deep/80 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl shadow-black/50 overflow-hidden relative group">
-        {/* Accent glow */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-accent/10 blur-[60px] rounded-full group-hover:bg-accent/20 transition-all duration-700"></div>
-        
-        <div className="relative">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent">
-              <svg fill="currentColor" viewBox="0 0 24 24" className="w-5 h-5">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
-              </svg>
-            </div>
-            <h3 className="text-xl font-display font-bold text-white">Privacidad</h3>
-          </div>
-          
-          <p className="text-text-muted text-sm leading-relaxed mb-6">
-            Utilizo cookies propias y de terceros para analizar el tráfico y mejorar tu experiencia. 
-            Al navegar, aceptas el uso de cookies esenciales. 
-            Consulta nuestra <a href="/cookies" className="text-accent underline hover:text-accent-hover">Política de Cookies</a>.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button 
-              onClick={acceptCookies}
-              className="px-6 py-2.5 bg-accent text-bg-deep font-bold rounded-lg text-sm hover:bg-accent-hover transition-all flex-grow"
-            >
-              Aceptar todas
-            </button>
-            <button 
-              onClick={declineCookies}
-              className="px-6 py-2.5 bg-white/5 text-white border border-white/10 font-bold rounded-lg text-sm hover:bg-white/10 transition-all"
-            >
-              Configurar
-            </button>
-          </div>
+    <div
+      role="region"
+      aria-label="Aviso de privacidad y cookies"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:w-[320px] z-50 fade-up"
+    >
+      <div className="bg-bg-surface/95 backdrop-blur-md border border-hairline rounded-xl p-4 shadow-[0_12px_32px_-10px_rgba(20,20,19,0.16)]">
+        <p className="text-xs text-ink-secondary leading-relaxed mb-3">
+          Uso cookies técnicas y analíticas para mejorar la web.{' '}
+          <a href="/cookies" className="text-ink-primary underline underline-offset-2 hover:text-accent">
+            Más info
+          </a>
+        </p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={acceptCookies}
+            className="flex-1 px-3 py-1.5 bg-ink-primary hover:bg-accent text-bg-canvas hover:text-accent-fg text-xs font-medium rounded-lg transition-colors cursor-pointer"
+          >
+            Aceptar
+          </button>
+          <button
+            type="button"
+            onClick={declineCookies}
+            className="flex-1 px-3 py-1.5 bg-bg-subtle hover:bg-hairline text-ink-primary text-xs font-medium rounded-lg transition-colors cursor-pointer"
+          >
+            Rechazar
+          </button>
         </div>
       </div>
     </div>

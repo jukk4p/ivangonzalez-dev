@@ -1,121 +1,364 @@
 ---
-import { projects } from '@/data/projects';
+import { projects, type Project } from '@/data/projects';
 import ProjectCard from './ProjectCard';
-import { getGitHubRepos } from '@/lib/github';
+import ProjectVisual from './ProjectVisual.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 
 interface Props {
   limit?: number;
+  sectionIndex?: string;
+  headingTag?: 'h1' | 'h2';
 }
 
-const { limit } = Astro.props;
+const { limit, sectionIndex = '02', headingTag = 'h2' } = Astro.props;
 
-let displayRepos;
+const getHostname = (url?: string) => {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+};
+
+let displayProjects: Project[];
 
 if (limit) {
-  // Configuración estática para la sección de destacados (siempre estos tres)
-  const featuredSlugs = ['tumejortarifaluz', 'auracontable', 'cafe-bar-titi'];
-  displayRepos = featuredSlugs.map((slug, index) => {
-    const p = projects.find(proj => proj.slug === slug);
-    if (!p) return null;
-    return {
-      id: index,
-      title: p.title,
-      desc: p.description,
-      url: p.githubUrl,
-      liveUrl: p.liveUrl || null,
-      updated_at: new Date().toISOString(),
-      language: 'TypeScript',
-      topics: p.tech,
-      stars: 0,
-      isFork: false,
-      slug: p.slug
-    };
-  }).filter((x): x is NonNullable<typeof x> => x !== null);
+  const featuredSlugs = ['tumejortarifaluz', 'la-abaceria', 'auracontable'];
+  displayProjects = featuredSlugs
+    .slice(0, limit)
+    .map((slug) => projects.find((proj) => proj.slug === slug))
+    .filter((x): x is Project => Boolean(x));
 } else {
-  displayRepos = await getGitHubRepos();
+  displayProjects = projects;
 }
+
+const flagship = limit ? displayProjects[0] : null;
+const secondary = limit ? displayProjects.slice(1) : [];
+
+const allCount = displayProjects.length;
+const ownCount = displayProjects.filter((p) => p.group === 'own').length;
+const webCount = displayProjects.filter((p) => p.group === 'web').length;
+
+const badgeClass = (kind: Project['kind']) =>
+  kind === 'client'
+    ? 'bg-[var(--status-ok)]/15 text-[var(--status-ok)] border border-[var(--status-ok)]/25'
+    : kind === 'own'
+      ? 'bg-accent-soft text-accent'
+      : 'bg-bg-subtle text-ink-secondary';
 ---
 
 <section
   id="proyectos"
-  class="py-32 container mx-auto px-4 lg:pl-20"
+  class={`max-w-[1140px] mx-auto px-5 sm:px-8 ${limit ? 'py-16 md:py-24 border-t border-hairline' : 'pt-12 pb-16 md:pt-16 md:pb-24'}`}
 >
   <SectionHeader
-    index="01"
-    file="proyectos.astro"
-    title={limit ? 'Proyectos destacados' : 'Todos los proyectos'}
-    description={limit
-      ? 'Una selección de mis trabajos más impactantes extraídos de GitHub.'
-      : 'Explora mi ecosistema completo de soluciones digitales y repositorios privados.'}
-    class="portfolio-header opacity-0 translate-y-10"
+    index={limit ? sectionIndex : undefined}
+    eyebrow={limit ? 'Proyectos' : 'Todos los proyectos'}
+    title={limit ? 'Lo que he construido hasta ahora' : 'Proyectos publicados'}
+    description={
+      limit
+        ? 'Una mezcla de proyectos propios, mi primera web vendida a un cliente y demos reales para enseñar cómo trabajo.'
+        : 'Cuatro proyectos propios, un encargo real de cliente y dos demos bajo VengaQR con capturas reales.'
+    }
+    actionHref={limit ? '/proyectos' : undefined}
+    actionLabel={limit ? `Ver los ${projects.length} proyectos` : undefined}
+    headingTag={headingTag}
   />
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {displayRepos.map((repo) => (
-      <div 
-        class="project-card-reveal opacity-0 translate-y-6"
+  {limit && flagship ? (
+    <div class="space-y-6">
+      <article
+        data-reveal
+        class="group bg-bg-surface border border-hairline hover:border-hairline-strong rounded-2xl p-6 sm:p-8 lg:p-10 card-elevated grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
       >
-        <ProjectCard repo={repo} />
-      </div>
-    ))}
-  </div>
+        <div class="lg:col-span-5 space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+            <span class={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full ${badgeClass(flagship.kind)}`}>
+              {flagship.kindLabel}
+            </span>
+            <span class="text-ink-muted font-medium">{flagship.subtitle}</span>
+          </div>
 
-  {limit && (
-    <div class="portfolio-footer mt-20 text-center opacity-0 translate-y-10">
-        <a 
-          href="/proyectos" 
-          class="inline-flex items-center gap-3 px-8 py-3 bg-white/5 border border-white/10 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-accent/10 hover:border-accent/50 transition-all group text-white"
+          <h3 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.1] text-ink-primary group-hover:text-accent transition-colors">
+            <a href={`/proyectos/${flagship.slug}`}>{flagship.title}</a>
+          </h3>
+
+          <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+            {flagship.description}
+          </p>
+
+          {flagship.metrics && flagship.metrics.length > 0 && (
+            <div class="flex flex-wrap gap-2">
+              {flagship.metrics.map((metric) => (
+                <span class="font-mono text-[11px] font-medium text-accent bg-accent-soft px-2.5 py-1 rounded-md">
+                  {metric}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <p class="font-mono text-[11px] text-ink-muted pt-1">
+            {flagship.tech.slice(0, 4).join(' · ')}
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-5 text-sm">
+            <a
+              href={`/proyectos/${flagship.slug}`}
+              class="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-hover transition-colors"
+            >
+              <span>Ver caso de estudio</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </a>
+            {flagship.liveUrl && (
+              <a
+                href={flagship.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors"
+              >
+                {getHostname(flagship.liveUrl)} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
+            <ProjectVisual
+              image={flagship.image}
+              darkImage={flagship.darkImage}
+              liveUrl={flagship.liveUrl}
+              title={flagship.title}
+              tech={flagship.tech}
+            />
+          </div>
+        </div>
+      </article>
+
+      {secondary.length > 0 && (
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {secondary.map((project, i) => {
+            const hostname = getHostname(project.liveUrl);
+            return (
+              <article
+                data-reveal
+                style={`transition-delay: ${(i + 1) * 70}ms`}
+                class="group bg-bg-surface border border-hairline hover:border-hairline-strong rounded-2xl p-5 sm:p-6 card-elevated flex flex-col justify-between gap-6"
+              >
+                <div class="space-y-5">
+                  <div class="transition-transform duration-500 ease-out group-hover:scale-[1.012]">
+                    <ProjectVisual
+                      image={project.image}
+                      darkImage={project.darkImage}
+                      liveUrl={project.liveUrl}
+                      title={project.title}
+                      tech={project.tech}
+                      compact={true}
+                    />
+                  </div>
+
+                  <div class="space-y-2.5 px-1">
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                      <span class={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0 ${badgeClass(project.kind)}`}>
+                        {project.kindLabel}
+                      </span>
+                      <span class="text-ink-muted font-medium truncate">{project.subtitle}</span>
+                    </div>
+
+                    <h3 class="font-display text-2xl font-bold tracking-[-0.02em] leading-snug text-ink-primary group-hover:text-accent transition-colors">
+                      <a href={`/proyectos/${project.slug}`}>{project.title}</a>
+                    </h3>
+
+                    <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                      {project.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="pt-4 mx-1 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-sm">
+                  <a
+                    href={`/proyectos/${project.slug}`}
+                    class="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-hover transition-colors"
+                  >
+                    <span>Ver caso</span>
+                    <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                  </a>
+                  {hostname && project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-xs text-ink-muted hover:text-ink-primary transition-colors"
+                    >
+                      {hostname} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  ) : (
+    <div>
+      <div
+        class="flex flex-wrap items-center gap-2 mb-8 pb-6 border-b border-hairline"
+        role="tablist"
+        aria-label="Filtrar proyectos por tipo"
+      >
+        <button
+          type="button"
+          data-filter="all"
+          role="tab"
+          aria-selected="true"
+          class="project-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-accent text-accent-fg transition-colors cursor-pointer"
         >
-          <span>Ver todos los proyectos</span>
-          <svg class="w-4 h-4 group-hover:rotate-45 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </a>
+          Todos ({allCount})
+        </button>
+        <button
+          type="button"
+          data-filter="own"
+          role="tab"
+          aria-selected="false"
+          class="project-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bg-subtle text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+        >
+          Proyectos propios ({ownCount})
+        </button>
+        <button
+          type="button"
+          data-filter="web"
+          role="tab"
+          aria-selected="false"
+          class="project-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bg-subtle text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+        >
+          Cliente y demos ({webCount})
+        </button>
+      </div>
+
+      <div id="projects-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {displayProjects.map((project, idx) => (
+          <div
+            data-group={project.group}
+            data-featured-span={idx === 0 ? 'true' : undefined}
+            class={idx === 0 ? 'md:col-span-2' : undefined}
+          >
+            {idx === 0 ? (
+              <article class="group bg-bg-surface border border-hairline hover:border-hairline-strong rounded-2xl p-6 sm:p-8 card-elevated grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                  <div class="flex items-center gap-2.5 text-xs">
+                    <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accent-soft text-accent font-semibold">
+                      {project.kindLabel}
+                    </span>
+                    <span class="font-mono text-ink-muted">{getHostname(project.liveUrl)}</span>
+                  </div>
+                  <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-snug text-ink-primary group-hover:text-accent transition-colors">
+                    <a href={`/proyectos/${project.slug}`}>{project.title}</a>
+                  </h3>
+                  <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                    {project.description}
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <a
+                      href="/proyectos/venta-nuevo-trompeta"
+                      class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-primary bg-bg-subtle hover:bg-accent-soft hover:text-accent border border-hairline hover:border-accent/25 px-3 py-1.5 rounded-lg transition-colors"
+                    >
+                      <span>Hostelería · Venta el Nuevo Trompeta</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a
+                      href="/proyectos/boda-gloria-y-jose"
+                      class="inline-flex items-center gap-1.5 text-xs font-medium text-ink-primary bg-bg-subtle hover:bg-accent-soft hover:text-accent border border-hairline hover:border-accent/25 px-3 py-1.5 rounded-lg transition-colors"
+                    >
+                      <span>Eventos · Boda Gloria &amp; José</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                  {project.tech.length > 0 && (
+                    <div class="flex flex-wrap gap-1.5">
+                      {project.tech.slice(0, 5).map((topic) => (
+                        <span class="font-mono text-[11px] text-ink-secondary bg-bg-subtle px-2.5 py-1 rounded-md">
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div class="pt-2 flex flex-wrap items-center gap-4 text-sm">
+                    <a
+                      href={`/proyectos/${project.slug}`}
+                      class="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-hover transition-colors"
+                    >
+                      <span>Ver proyecto</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
+                      >
+                        <span>Visitar web</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <div class="lg:col-span-7">
+                  <div class="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
+                    <ProjectVisual
+                      image={project.image}
+                      darkImage={project.darkImage}
+                      liveUrl={project.liveUrl}
+                      title={project.title}
+                      tech={project.tech}
+                      priority={true}
+                    />
+                  </div>
+                </div>
+              </article>
+            ) : (
+              <ProjectCard project={project} />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   )}
-
-  <script>
-    import { gsap } from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Header reveal
-    gsap.to('.portfolio-header', {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: '.portfolio-header',
-        start: 'top 85%',
-      }
-    });
-
-    // Cards staggered reveal
-    gsap.to('.project-card-reveal', {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      stagger: 0.15,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: '#proyectos .grid',
-        start: 'top 80%',
-      }
-    });
-
-    // Footer reveal
-    gsap.to('.portfolio-footer', {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: '.portfolio-footer',
-        start: 'top 90%',
-      }
-    });
-  </script>
 </section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.project-filter-btn');
+  const grid = document.getElementById('projects-catalog-grid');
+  const items = document.querySelectorAll<HTMLElement>('#projects-catalog-grid > [data-group]');
+
+  if (buttons.length && items.length) {
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-accent', active);
+          b.classList.toggle('text-accent-fg', active);
+          b.classList.toggle('bg-bg-subtle', !active);
+          b.classList.toggle('text-ink-secondary', !active);
+        });
+
+        grid?.classList.toggle('lg:grid-cols-3', filter === 'own' || filter === 'web');
+
+        items.forEach((item) => {
+          const grp = item.getAttribute('data-group');
+          const show = filter === 'all' || grp === filter;
+          item.classList.toggle('hidden', !show);
+          if (item.hasAttribute('data-featured-span')) {
+            item.classList.toggle('md:col-span-2', filter === 'all' || filter === 'own');
+            item.classList.toggle('lg:col-span-3', filter === 'own');
+          }
+        });
+      });
+    });
+  }
+</script>

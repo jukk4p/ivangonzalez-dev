@@ -1,0 +1,32 @@
+---
+interface Props {
+  idPrefix?: string;
+  class?: string;
+}
+
+const { idPrefix = 'brand', class: sizeClass = 'w-8 h-8' } = Astro.props;
+const gradientId = `${idPrefix}-g-sky`;
+---
+
+<span
+  class={`inline-flex items-center justify-center rounded-xl shrink-0 border transition-transform duration-200 group-hover:scale-105 bg-gradient-to-br from-[#E0F2FE] to-[#F0F9FF] border-[#0284C7]/25 dark:from-[#162847] dark:to-[#060B14] dark:border-[#38BDF8]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] overflow-hidden ${sizeClass}`}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
+    <defs>
+      <linearGradient id={gradientId} x1="24" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" style="stop-color: var(--accent-hover);" />
+        <stop offset="100%" style="stop-color: var(--accent);" />
+      </linearGradient>
+    </defs>
+    <rect x="12.5" y="25.5" width="6.6" height="20.5" rx="3.3" class="fill-ink-primary" />
+    <circle cx="15.8" cy="18.2" r="3.6" class="fill-accent" />
+    <path
+      d="M46.6 24.4 A 11.4 11.4 0 1 0 49.4 33 L 39.6 33"
+      stroke={`url(#${gradientId})`}
+      stroke-width="6.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</span>

@@ -5,44 +5,56 @@ import Footer from '@/components/layout/Footer.astro';
 ---
 
 <Layout title="Política de Privacidad">
-	<main class="relative min-h-screen">
-		<Navbar />
-		
-		<section class="pt-32 pb-20 container mx-auto px-8 max-w-4xl">
-            <h1 class="text-4xl font-space-grotesk font-bold mb-12 text-white">Política de Privacidad</h1>
-            
-            <div class="prose prose-invert max-w-none text-text-muted space-y-8">
-              <section>
-                <h2 class="text-xl font-bold text-white mb-4">1. Responsable del Tratamiento</h2>
-                <p>Iván González es el responsable del tratamiento de los datos personales del Usuario y le informa de que estos datos serán tratados de conformidad con lo dispuesto en el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).</p>
-              </section>
-    
-              <section>
-                <h2 class="text-xl font-bold text-white mb-4">2. Finalidad del Tratamiento</h2>
-                <p>Sus datos personales se utilizarán exclusivamente para:</p>
-                <ul class="list-disc pl-6 space-y-2 mt-4">
-                  <li>Responder a las consultas y mensajes enviados a través del formulario de contacto.</li>
-                  <li>Gestionar la relación profesional en caso de contratación de servicios.</li>
-                </ul>
-              </section>
-    
-              <section>
-                <h2 class="text-xl font-bold text-white mb-4">3. Legitimación</h2>
-                <p>La base legal para el tratamiento de sus datos es el consentimiento del interesado al marcar la casilla de aceptación en el formulario de contacto.</p>
-              </section>
-    
-              <section>
-                <h2 class="text-xl font-bold text-white mb-4">4. Conservación de Datos</h2>
-                <p>Se conservarán durante no más tiempo del necesario para mantener el fin del tratamiento o mientras existan prescripciones legales que dictaminen su custodia.</p>
-              </section>
-    
-              <section>
-                <h2 class="text-xl font-bold text-white mb-4">5. Derechos</h2>
-                <p>Usted tiene derecho a acceso, rectificación, portabilidad y supresión de sus datos, así como a la limitación u oposición a su tratamiento enviando un email a hola@ivangonzalez.cloud.</p>
-              </section>
-            </div>
-          </section>
+  <Navbar />
+  <main class="flex-1">
+    <article class="max-w-[760px] mx-auto px-5 sm:px-8 py-12 md:py-20">
+      <p class="text-xs font-semibold text-accent uppercase tracking-wider mb-3">Información legal</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink-primary mb-10">
+        Política de privacidad
+      </h1>
 
-		<Footer />
-	</main>
+      <div class="space-y-8 text-sm sm:text-base text-ink-secondary leading-relaxed">
+        <section class="space-y-2">
+          <h2 class="text-base font-semibold text-ink-primary">1. Responsable del tratamiento</h2>
+          <p>
+            Iván González es el responsable del tratamiento de los datos personales del usuario y le informa de que estos datos serán tratados de conformidad con lo dispuesto en el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).
+          </p>
+        </section>
+
+        <section class="pt-6 border-t border-hairline space-y-2">
+          <h2 class="text-base font-semibold text-ink-primary">2. Finalidad del tratamiento</h2>
+          <p>Sus datos personales se utilizarán exclusivamente para:</p>
+          <ul class="list-disc pl-5 space-y-1.5 pt-1">
+            <li>Responder a las consultas y mensajes enviados a través del formulario de contacto.</li>
+            <li>Gestionar la relación profesional en caso de contratación de servicios.</li>
+          </ul>
+        </section>
+
+        <section class="pt-6 border-t border-hairline space-y-2">
+          <h2 class="text-base font-semibold text-ink-primary">3. Legitimación</h2>
+          <p>
+            La base legal para el tratamiento de sus datos es el consentimiento del interesado al enviar el formulario de contacto o escribir por correo electrónico.
+          </p>
+        </section>
+
+        <section class="pt-6 border-t border-hairline space-y-2">
+          <h2 class="text-base font-semibold text-ink-primary">4. Conservación de datos</h2>
+          <p>
+            Se conservarán durante no más tiempo del necesario para mantener el fin del tratamiento o mientras existan prescripciones legales que dictaminen su custodia.
+          </p>
+        </section>
+
+        <section class="pt-6 border-t border-hairline space-y-2">
+          <h2 class="text-base font-semibold text-ink-primary">5. Derechos</h2>
+          <p>
+            Usted tiene derecho a acceso, rectificación, portabilidad y supresión de sus datos, así como a la limitación u oposición a su tratamiento enviando un email a{' '}
+            <a href="mailto:hola@ivangonzalez.cloud" class="text-accent underline underline-offset-2">
+              hola@ivangonzalez.cloud
+            </a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer />
 </Layout>

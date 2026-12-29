@@ -1,29 +1,68 @@
 'use client';
 
-import { useState } from 'react';
-import Reveal from '@/components/ui/Reveal';
+import { useState, type SyntheticEvent } from 'react';
 
-export default function Contact() {
+interface ContactProps {
+  sectionIndex?: string;
+  isPage?: boolean;
+}
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
+export default function Contact({ sectionIndex = '04', isPage = false }: ContactProps) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [serverError, setServerError] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const validate = () => {
-    if (formData.name.trim() === '') return 'El nombre es requerido';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) return 'El email no es válido';
-    if (formData.message.length < 10) return 'El mensaje debe tener al menos 10 caracteres';
-    return null;
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (formData.name.trim() === '') {
+      next.name = 'Indica tu nombre para poder dirigirme a ti.';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      next.email = 'Introduce una dirección de email válida.';
+    }
+    if (formData.message.trim().length < 10) {
+      next.message = 'Cuéntame un poco más (mínimo 10 caracteres).';
+    }
+    return next;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const clearFieldError = (field: keyof FormErrors) => {
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('hola@ivangonzalez.cloud');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable; mailto link remains accessible
+    }
+  };
+
+  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const errorMsg = validate();
-    if (errorMsg) {
-      alert(errorMsg);
+    setServerError('');
+
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
 
+    setErrors({});
     setStatus('loading');
-    
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -32,138 +71,240 @@ export default function Contact() {
       });
 
       if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Error al enviar el mensaje');
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || 'No se pudo enviar el mensaje.');
       }
 
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 5000);
-    } catch (error: any) {
-      console.error('Error:', error);
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : 'No se pudo enviar el mensaje.';
+      setServerError(msg);
       setStatus('error');
-      // No reseteamos el estado a 'idle' inmediatamente para que el usuario pueda ver el mail alternativo
     }
   };
 
-  return (
-    <section id="contacto" className="py-32 container mx-auto px-4">
-      <Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-          <div>
-            <span className="block font-space-mono text-xs text-text-muted mb-4 tracking-wide">
-              <span className="text-accent/70">04</span> <span className="text-text-muted/40">//</span> contacto.tsx
-            </span>
-            <h3 className="text-4xl md:text-5xl font-display font-bold mb-6 leading-tight text-white">
-              ¿Tienes una idea? <br/>
-              <span className="text-accent">Hagámosla realidad.</span>
-            </h3>
-            <p className="text-text-muted mb-8 text-lg">
-              Cuéntame qué necesitas. Respondo en menos de 24 horas. Estoy disponible para proyectos freelance, consultoría técnica o integraciones cloud.
-            </p>
-            
-            <div className="space-y-6 mt-12">
-              <div className="flex items-center gap-4 text-text-muted hover:text-accent transition-colors">
-                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-widest font-space-mono">Email directo</p>
-                  <a href="mailto:hola@ivangonzalez.cloud" className="text-white font-bold">hola@ivangonzalez.cloud</a>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-4 text-text-muted hover:text-accent transition-colors">
-                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-widest font-space-mono">Ubicación</p>
-                  <p className="text-white font-bold">Sevilla, España (Remoto)</p>
-                </div>
-              </div>
-            </div>
-          </div>
+  const HeadingTag = isPage ? 'h1' : 'h2';
 
-          <form onSubmit={handleSubmit} className="bg-bg-card p-10 rounded-2xl border border-white/5 relative overflow-hidden shadow-2xl">
-            {status === 'success' && (
-              <div className="absolute inset-0 bg-accent flex flex-col items-center justify-center text-bg-deep z-20 animate-fade-in p-10 text-center">
-                <svg className="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <h4 className="text-2xl font-bold mb-2">¡Mensaje enviado!</h4>
-                <p className="font-medium">Te respondo en menos de 24h.</p>
-                <button 
-                  type="button" 
-                  onClick={() => setStatus('idle')}
-                  className="mt-8 text-sm font-bold uppercase tracking-widest border-b border-bg-deep"
+  return (
+    <section
+      id="contacto"
+      className={`max-w-[1140px] mx-auto px-5 sm:px-8 ${
+        isPage ? 'pt-12 pb-20 md:pt-16 md:pb-24' : 'py-20 md:py-24'
+      }`}
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="lg:col-span-5 space-y-5">
+          <p className="inline-flex items-center gap-2 text-xs font-semibold text-accent tracking-wide">
+            {!isPage && <span className="font-mono opacity-80">{sectionIndex}</span>}
+            <span>Contacto</span>
+          </p>
+
+          <HeadingTag
+            className={
+              isPage
+                ? 'font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink-primary'
+                : 'font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] leading-[1.12] text-ink-primary'
+            }
+          >
+            ¿Tienes un proyecto en mente? <span className="text-accent">Hablemos.</span>
+          </HeadingTag>
+
+          <p className="text-base text-ink-secondary leading-relaxed">
+            Cuéntame si necesitas una web, una mejora o alguna duda técnica. Te respondo personalmente en menos de 24 horas.
+          </p>
+
+          <dl className="pt-4 border-t border-hairline divide-y divide-hairline text-sm">
+            <div className="py-3.5 flex items-center justify-between gap-4">
+              <dt className="text-xs font-medium text-ink-muted shrink-0">Email directo</dt>
+              <dd className="flex items-center gap-2.5 min-w-0">
+                <a
+                  href="mailto:hola@ivangonzalez.cloud"
+                  className="font-mono text-xs sm:text-sm font-medium text-ink-primary hover:text-accent transition-colors truncate"
                 >
-                  Enviar otro mensaje
+                  hola@ivangonzalez.cloud
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copiar dirección de email"
+                  className="inline-flex items-center justify-center px-2 py-1 rounded-md bg-bg-subtle hover:bg-hairline font-mono text-[10px] text-ink-secondary hover:text-ink-primary transition-colors shrink-0 cursor-pointer"
+                >
+                  {copied ? 'Copiado ✓' : 'Copiar'}
+                </button>
+              </dd>
+            </div>
+            <div className="py-3.5 flex items-baseline justify-between gap-4">
+              <dt className="text-xs font-medium text-ink-muted">Ubicación</dt>
+              <dd className="text-ink-primary">Sevilla, España (Remoto)</dd>
+            </div>
+            <div className="py-3.5 flex items-baseline justify-between gap-4">
+              <dt className="text-xs font-medium text-ink-muted">Respuesta habitual</dt>
+              <dd className="text-ink-primary">Menos de 24 h laborables</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="lg:col-span-7">
+          {status === 'success' ? (
+            <div className="bg-bg-surface border border-accent/40 rounded-2xl p-8 sm:p-10 card-elevated space-y-4">
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent-soft text-accent">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 className="font-display text-2xl font-bold text-ink-primary">
+                Mensaje recibido
+              </h3>
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed max-w-md">
+                Gracias por escribirme. Revisaré los detalles y te responderé por email en menos de 24 horas.
+              </p>
+              <button
+                type="button"
+                onClick={() => setStatus('idle')}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-hover transition-colors pt-2 cursor-pointer"
+              >
+                <span>Enviar otro mensaje</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="bg-bg-surface border border-hairline rounded-2xl p-6 sm:p-8 card-elevated space-y-5 relative overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent via-accent/60 to-transparent" aria-hidden="true" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-ink-primary mb-1.5">
+                    Nombre
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={(e) => {
+                      setFormData({ ...formData, name: e.target.value });
+                      clearFieldError('name');
+                    }}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    className={`w-full bg-bg-canvas border rounded-xl px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 outline-none transition-colors focus:bg-bg-surface focus:ring-2 ${
+                      errors.name
+                        ? 'border-danger focus:border-danger focus:ring-danger/15'
+                        : 'border-hairline focus:border-accent focus:ring-accent/20'
+                    }`}
+                    placeholder="Juan Pérez"
+                  />
+                  {errors.name && (
+                    <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-danger">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-ink-primary mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={(e) => {
+                      setFormData({ ...formData, email: e.target.value });
+                      clearFieldError('email');
+                    }}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    className={`w-full bg-bg-canvas border rounded-xl px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 outline-none transition-colors focus:bg-bg-surface focus:ring-2 ${
+                      errors.email
+                        ? 'border-danger focus:border-danger focus:ring-danger/15'
+                        : 'border-hairline focus:border-accent focus:ring-accent/20'
+                    }`}
+                    placeholder="juan@ejemplo.com"
+                  />
+                  {errors.email && (
+                    <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-danger">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-ink-primary mb-1.5">
+                  ¿En qué te puedo ayudar?
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  value={formData.message}
+                  onChange={(e) => {
+                    setFormData({ ...formData, message: e.target.value });
+                    clearFieldError('message');
+                  }}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  className={`w-full bg-bg-canvas border rounded-xl px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 outline-none transition-colors resize-y focus:bg-bg-surface focus:ring-2 ${
+                    errors.message
+                      ? 'border-danger focus:border-danger focus:ring-danger/15'
+                      : 'border-hairline focus:border-accent focus:ring-accent/20'
+                  }`}
+                  placeholder="Cuéntame sobre tu web o idea, objetivos y si tienes alguna fecha en mente..."
+                />
+                {errors.message && (
+                  <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-danger">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              {status === 'error' && (
+                <div role="alert" className="rounded-xl border border-danger/25 bg-danger/5 px-4 py-3 text-sm text-danger">
+                  {serverError || 'Algo salió mal al enviar el formulario.'} También puedes escribirme directamente a{' '}
+                  <a href="mailto:hola@ivangonzalez.cloud" className="underline font-medium">
+                    hola@ivangonzalez.cloud
+                  </a>.
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p className="text-xs text-ink-muted">
+                  Sin newsletter ni correos comerciales.
+                </p>
+                <button
+                  type="submit"
+                  disabled={status === 'loading'}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed text-accent-fg rounded-xl text-sm font-semibold transition-colors whitespace-nowrap btn-primary-specular cursor-pointer"
+                >
+                  {status === 'loading' ? (
+                    <>
+                      <svg className="animate-spin h-4 w-4 text-accent-fg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                      </svg>
+                      <span>Enviando...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Enviar mensaje</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </>
+                  )}
                 </button>
               </div>
-            )}
-
-            <div className="mb-6">
-              <label htmlFor="name" className="block text-sm text-text-muted mb-2">Tu nombre</label>
-              <input 
-                id="name"
-                type="text" 
-                value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                required 
-                className="w-full bg-white/5 border border-white/10 rounded-md p-4 text-white focus:border-accent focus:bg-white/10 transition-colors outline-none"
-                placeholder="Juan Pérez"
-              />
-            </div>
-            <div className="mb-6">
-              <label htmlFor="email" className="block text-sm text-text-muted mb-2">Tu email</label>
-              <input 
-                id="email"
-                type="email" 
-                value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-                required 
-                className="w-full bg-white/5 border border-white/10 rounded-md p-4 text-white focus:border-accent focus:bg-white/10 transition-colors outline-none"
-                placeholder="juan@ejemplo.com"
-              />
-            </div>
-            <div className="mb-8">
-              <label htmlFor="message" className="block text-sm text-text-muted mb-2">¿En qué te puedo ayudar?</label>
-              <textarea 
-                id="message"
-                rows={4} 
-                value={formData.message}
-                onChange={(e) => setFormData({...formData, message: e.target.value})}
-                required 
-                className="w-full bg-white/5 border border-white/10 rounded-md p-4 text-white focus:border-accent focus:bg-white/10 transition-colors outline-none"
-                placeholder="Cuéntame sobre tu proyecto..."
-              />
-            </div>
-            
-            <button 
-              type="submit" 
-              disabled={status !== 'idle'}
-              className={`w-full py-4 rounded-md font-bold transition-all duration-300 flex items-center justify-center gap-2 ${
-                status === 'loading' ? 'bg-accent/50 cursor-not-allowed' : 'bg-accent text-bg-deep hover:bg-accent-hover hover:shadow-[0_0_20px_rgba(201,161,91,0.35)]'
-              }`}
-            >
-              {status === 'loading' ? (
-                <>
-                  <svg className="animate-spin h-5 w-5 text-bg-deep" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  Enviando...
-                </>
-              ) : 'Enviar Mensaje'}
-            </button>
-            
-            {status === 'error' && (
-              <p className="mt-4 text-red-400 text-sm text-center">
-                Algo salió mal. Escríbeme a <a href="mailto:hola@ivangonzalez.cloud" className="underline">hola@ivangonzalez.cloud</a>
-              </p>
-            )}
-          </form>
+            </form>
+          )}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

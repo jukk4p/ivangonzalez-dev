@@ -1,42 +1,227 @@
 ---
+import BrandMark from '@/components/ui/BrandMark.astro';
+
+interface Props {
+  hideCta?: boolean;
+}
+
+const { hideCta = false } = Astro.props;
 const currentYear = new Date().getFullYear();
+
+const NAV_LINKS = [
+  { href: '/', label: 'Inicio' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/servicios', label: 'Servicios' },
+  { href: '/sobre-mi', label: 'Sobre mí' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const FEATURED_PROJECTS = [
+  { href: '/proyectos/vengaqr', label: 'VengaQR' },
+  { href: '/proyectos/tumejortarifaluz', label: 'TuMejorTarifaLuz' },
+  { href: '/proyectos/la-abaceria', label: 'La Abacería' },
+  { href: '/proyectos/auracontable', label: 'AuraContable' },
+];
 ---
 
-<footer class="py-12 border-t border-white/5 mt-20">
-  <div class="container mx-auto px-4">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-      <div>
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-bg-deep font-bold text-lg">
-            IG
-          </div>
-          <div class="text-xl font-display font-black tracking-tighter text-white">
-            IVAN <span class="text-accent">GONZALEZ</span>
-          </div>
-        </a>
+<footer class="mt-auto border-t border-hairline bg-bg-surface/50">
+  {!hideCta && (
+    <div class="max-w-[1140px] mx-auto px-5 sm:px-8 pt-12 md:pt-14">
+      <div class="relative overflow-hidden rounded-2xl border border-hairline bg-bg-surface p-6 sm:p-8 md:p-10 card-elevated">
+        <div
+          class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent opacity-80"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-accent/10 blur-3xl"
+          aria-hidden="true"
+        ></div>
 
-        <p class="text-text-muted text-sm mt-2">Desarrollador Web</p>
-      </div>
-      
-      <div class="flex items-center gap-8">
-        <a href="https://github.com/jukk4p" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-accent transition-colors">
-          <span class="sr-only">GitHub</span>
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.362.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/iván-gonzález-ufano-4ba3ab114" target="_blank" rel="noopener noreferrer" class="text-text-muted hover:text-accent transition-colors">
-          <span class="sr-only">LinkedIn</span>
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        </a>
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-status-ok bg-status-ok/10 border border-status-ok/20 px-3 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-ok" aria-hidden="true"></span>
+              <span>Disponible para proyectos</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] leading-[1.15] text-ink-primary">
+              ¿Tienes una idea o necesitas ayuda con tu web?
+            </h2>
+            <p class="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+              Cuéntame qué necesitas y te respondo directo, sin compromisos ni tecnicismos.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
+            <a
+              href="/contacto"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent hover:bg-accent-hover text-accent-fg rounded-xl text-sm font-semibold transition-colors whitespace-nowrap btn-primary-specular"
+            >
+              <span>Escribir ahora</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <button
+              type="button"
+              data-copy-email="hola@ivangonzalez.cloud"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-bg-subtle hover:bg-hairline border border-hairline text-ink-primary rounded-xl font-mono text-xs transition-colors whitespace-nowrap cursor-pointer"
+              title="Copiar correo al portapapeles"
+            >
+              <svg class="w-3.5 h-3.5 text-ink-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path stroke-linecap="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span data-copy-label>hola@ivangonzalez.cloud</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-    
-    <div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between gap-4 text-xs font-space-mono text-text-muted uppercase tracking-widest">
-      <p><span class="text-text-muted/50">// EOF</span> &copy; {currentYear} IVAN GONZALEZ — HECHO CON ASTRO</p>
-      <div class="flex gap-6">
-        <a href="/privacidad" class="hover:text-white transition-colors">Privacidad</a>
-        <a href="/cookies" class="hover:text-white transition-colors">Cookies</a>
-        <a href="/aviso-legal" class="hover:text-white transition-colors">Legal</a>
+  )}
+
+  <div class="max-w-[1140px] mx-auto px-5 sm:px-8 py-12 md:py-14">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 md:gap-6 pb-10 border-b border-hairline">
+      <div class="sm:col-span-2 md:col-span-4 space-y-4">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 text-[15px] font-display font-bold tracking-tight text-ink-primary hover:text-accent transition-colors group"
+        >
+          <BrandMark idPrefix="footer" />
+          <span class="inline-flex items-baseline">
+            <span>ivangonzalez</span>
+            <span class="text-accent">.cloud</span>
+          </span>
+        </a>
+        <p class="text-sm text-ink-secondary max-w-xs leading-relaxed">
+          Desarrollo web, aplicaciones a medida y soporte informático desde Sevilla. Trato directo y soluciones claras.
+        </p>
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary bg-bg-subtle border border-hairline px-3 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-status-ok" aria-hidden="true"></span>
+          <span>Sevilla, España · Remoto</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Navegación</p>
+        <ul class="space-y-2.5 text-sm">
+          {NAV_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="text-ink-secondary hover:text-ink-primary transition-colors">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Proyectos</p>
+        <ul class="space-y-2.5 text-sm">
+          {FEATURED_PROJECTS.map((project) => (
+            <li>
+              <a href={project.href} class="text-ink-secondary hover:text-ink-primary transition-colors">
+                {project.label}
+              </a>
+            </li>
+          ))}
+          <li class="pt-0.5">
+            <a
+              href="/proyectos"
+              class="inline-flex items-center gap-1 text-accent font-semibold hover:text-accent-hover transition-colors"
+            >
+              <span>Ver todos</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Contacto</p>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a
+              href="mailto:hola@ivangonzalez.cloud"
+              class="font-mono text-xs sm:text-[13px] text-ink-primary hover:text-accent transition-colors break-all"
+            >
+              hola@ivangonzalez.cloud
+            </a>
+          </li>
+          <li class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a
+              href="https://www.linkedin.com/in/iván-gonzález-ufano-4ba3ab114"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline bg-bg-surface text-xs font-medium text-ink-secondary hover:text-accent hover:border-hairline-strong transition-colors"
+            >
+              <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              data-theme-toggle
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline bg-bg-surface text-xs font-medium text-ink-secondary hover:text-ink-primary hover:border-hairline-strong transition-colors cursor-pointer"
+              aria-label="Cambiar entre modo claro y oscuro"
+            >
+              <svg class="icon-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+              <svg class="icon-sun w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
+              </svg>
+              <span data-theme-label>Tema</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ink-muted">
+      <p>&copy; {currentYear} Iván González</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href="/aviso-legal" class="hover:text-ink-primary transition-colors">Aviso legal</a>
+        <a href="/privacidad" class="hover:text-ink-primary transition-colors">Privacidad</a>
+        <a href="/cookies" class="hover:text-ink-primary transition-colors">Cookies</a>
+        <button
+          type="button"
+          id="back-to-top-btn"
+          class="inline-flex items-center gap-1 font-medium text-ink-secondary hover:text-accent transition-colors cursor-pointer"
+        >
+          <span>Subir</span>
+          <span aria-hidden="true">&uarr;</span>
+        </button>
       </div>
     </div>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]');
+    const original = labelEl?.textContent || '';
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        if (labelEl) {
+          labelEl.textContent = 'Copiado ✓';
+          btn.classList.add('border-status-ok/40', 'text-status-ok');
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            labelEl.textContent = original;
+            btn.classList.remove('border-status-ok/40', 'text-status-ok');
+          }, 2000);
+        }
+      } catch {
+        // Clipboard unavailable; mailto links remain accessible
+      }
+    });
+  });
+
+  document.getElementById('back-to-top-btn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

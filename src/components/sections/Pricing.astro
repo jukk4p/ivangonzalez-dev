@@ -1,140 +1,148 @@
 ---
-import SectionHeader from '@/components/ui/SectionHeader.astro';
-
 const PRICING_PLANS = [
   {
-    name: "Web Corporativa / Landing",
-    price: "Desde 450€",
-    desc: "Presencia digital premium para tu negocio local, marca personal o producto. Diseñada a medida y optimizada para móviles.",
+    name: 'Web Corporativa / Landing',
+    price: '450€',
+    prefix: 'Desde',
+    suffix: '',
+    desc: 'Presencia digital a medida para tu negocio local, marca personal o producto. Optimizada para móvil y buscadores.',
     features: [
-      "Diseño a medida (sin plantillas genéricas)",
-      "Optimización de velocidad (100/100 Lighthouse)",
-      "Estructura SEO básica para aparecer en Google",
-      "Formulario de contacto integrado",
-      "Autogestionable (Astro/Next.js/React)",
-      "Soporte post-lanzamiento de 15 días"
+      'Diseño a medida sin plantillas genéricas',
+      'Carga rápida en móvil y escritorio',
+      'Estructura SEO base para Google',
+      'Formulario de contacto integrado',
+      'Código limpio (Astro / Next.js / React)',
+      '15 días de soporte tras el lanzamiento',
     ],
-    cta: "Empezar Web",
-    highlighted: false
+    cta: 'Solicitar web',
+    highlighted: false,
   },
   {
-    name: "Plan de Mantenimiento",
-    price: "30€ / mes",
-    desc: "Tranquilidad total para tu web. Copias de seguridad periódicas, monitorización de caídas y pequeñas modificaciones de contenido.",
+    name: 'Plan de Mantenimiento',
+    price: '30€',
+    prefix: '',
+    suffix: '/ mes',
+    desc: 'Tranquilidad continua para tu web: copias periódicas, monitorización básica y cambios incluidos cada mes.',
     features: [
-      "Copias de seguridad mensuales",
-      "Actualización de librerías y dependencias",
-      "Optimización de velocidad continua",
-      "Resolución de fallos y bugs de red",
-      "1 hora de cambios de contenido mensuales",
-      "Soporte prioritario por email"
+      'Copias de seguridad mensuales',
+      'Actualización de librerías y dependencias',
+      'Seguimiento continuo de velocidad',
+      'Resolución de fallos y errores de red',
+      '1 hora de cambios de contenido al mes',
+      'Soporte prioritario por email directo',
     ],
-    cta: "Contratar Mantenimiento",
-    highlighted: true
+    cta: 'Contratar mantenimiento',
+    highlighted: true,
   },
   {
-    name: "Ajustes / Cambios Sueltos",
-    price: "25€ / hora",
-    desc: "¿Ya tienes una web y necesitas cambiar algo? Te ayudo a solucionar fallos de diseño, maquetación o añadir nuevas secciones sencillas.",
+    name: 'Ajustes / Cambios sueltos',
+    price: '25€',
+    prefix: '',
+    suffix: '/ hora',
+    desc: 'Si ya tienes una web y necesitas mejorar rendimiento, corregir maquetación o añadir una sección concreta.',
     features: [
-      "Modificaciones de diseño y maquetación",
-      "Optimización de velocidad de webs lentas",
-      "Limpieza de código y bugs visuales",
-      "Añadir formularios de contacto nuevos",
-      "Integración de scripts sencillos",
-      "Presupuesto cerrado sin compromiso"
+      'Cambios de diseño y maquetación',
+      'Optimización de webs lentas',
+      'Ajustes y ayuda informática puntual',
+      'Formularios de contacto nuevos',
+      'Integración de scripts sencillos',
+      'Presupuesto cerrado antes de empezar',
     ],
-    cta: "Solicitar Ajuste",
-    highlighted: false
-  }
+    cta: 'Consultar ajuste',
+    highlighted: false,
+  },
 ];
 ---
 
-<section id="tarifas" class="py-24 border-t border-white/5 relative overflow-hidden">
-  <div class="container mx-auto px-4 lg:pl-20 relative z-10">
-    <SectionHeader
-      index="03"
-      file="tarifas.astro"
-      title="Tarifas transparentes"
-      description="Precios claros y sin sorpresas para poner en marcha la web de tu negocio sin complicaciones."
-      class="pricing-header opacity-0 translate-y-10"
-    />
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-      {PRICING_PLANS.map((plan) => (
-        <div 
-          class={`pricing-card-reveal opacity-0 translate-y-6 flex flex-col h-full rounded-2xl p-8 transition-all duration-500 border ${
-            plan.highlighted 
-              ? 'bg-bg-card/60 border-accent/30 shadow-[0_0_20px_rgba(201,161,91,0.05)] relative' 
-              : 'bg-bg-card/20 border-white/5 hover:border-white/10'
-          }`}
+<section id="tarifas" class="max-w-[1140px] mx-auto px-5 sm:px-8 py-16 md:py-24">
+  <div class="text-center max-w-2xl mx-auto mb-14" data-reveal>
+    <p class="inline-flex items-center gap-2 text-xs font-semibold text-accent uppercase tracking-wider mb-3">
+      Tarifas orientativas
+    </p>
+    <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink-primary">
+      Precios claros y{' '}
+      <span class="relative inline-block text-accent whitespace-nowrap">
+        sin sorpresas
+        <svg
+          class="absolute -bottom-2 left-0 w-full h-3 text-accent/75 pointer-events-none"
+          viewBox="0 0 220 14"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
         >
-          
-          <div class="mb-8">
-            <h3 class="text-lg font-space-mono font-bold uppercase tracking-widest text-text-muted mb-4">
-              {plan.name}
-            </h3>
-            <div class="flex items-baseline gap-1 mb-4 text-white">
-              <span class="text-4xl font-display font-black tracking-tight">{plan.price}</span>
-            </div>
-            <p class="text-sm text-text-muted leading-relaxed min-h-[72px]">
-              {plan.desc}
-            </p>
-          </div>
-
-          <ul class="space-y-4 mb-8 flex-grow">
-            {plan.features.map((feat) => (
-              <li class="flex items-start gap-3 text-sm text-text-muted">
-                <span class="text-accent/60 font-bold">✓</span>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="/contacto"
-            class={`w-full py-4 rounded-xl font-bold uppercase tracking-widest text-center text-xs transition-all duration-300 block ${
-              plan.highlighted
-                ? 'bg-accent/10 border border-accent/20 text-accent hover:bg-accent hover:text-bg-deep'
-                : 'bg-white/5 border border-white/10 text-white hover:bg-white/10'
-            }`}
-          >
-            {plan.cta}
-          </a>
-        </div>
-      ))}
-    </div>
+          <path d="M4 10C65 2 152 2 216 9.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </span>
+    </h2>
+    <p class="mt-5 text-base text-ink-secondary leading-relaxed">
+      Tres modalidades pensadas para proyectos pequeños y medianos. Antes de empezar siempre acordamos alcance y presupuesto cerrado.
+    </p>
   </div>
 
-  <script>
-    import { gsap } from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+    {PRICING_PLANS.map((plan) => (
+      <div
+        data-reveal
+        class={`relative overflow-hidden flex flex-col h-full rounded-2xl p-7 sm:p-8 border transition-all ${
+          plan.highlighted
+            ? 'bg-bg-surface border-accent/60 shadow-[0_24px_56px_-22px_var(--accent-glow)] lg:-translate-y-3 ring-1 ring-accent/20'
+            : 'bg-bg-surface border-hairline hover:border-hairline-strong card-elevated'
+        }`}
+      >
+        {plan.highlighted && (
+          <div class="absolute top-0 right-0">
+            <span class="inline-block bg-accent text-accent-fg text-[10px] font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-bl-xl">
+              Más habitual
+            </span>
+          </div>
+        )}
 
-    gsap.registerPlugin(ScrollTrigger);
+        <div class="mb-5">
+          <h3 class="font-display text-lg font-bold text-ink-primary mb-4">
+            {plan.name}
+          </h3>
+          <div class="flex items-baseline gap-1.5">
+            {plan.prefix && <span class="text-sm font-medium text-ink-muted">{plan.prefix}</span>}
+            <span class="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ink-primary tabular-nums">
+              {plan.price}
+            </span>
+            {plan.suffix && <span class="text-sm font-medium text-ink-muted">{plan.suffix}</span>}
+          </div>
+        </div>
 
-    // Header reveal
-    gsap.to('.pricing-header', {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: '.pricing-header',
-        start: 'top 85%',
-      }
-    });
+        <p class="text-sm text-ink-secondary leading-relaxed pb-6 border-b border-hairline">
+          {plan.desc}
+        </p>
 
-    // Cards staggered reveal
-    gsap.to('.pricing-card-reveal', {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      stagger: 0.15,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: '#tarifas .grid',
-        start: 'top 80%',
-      }
-    });
-  </script>
+        <ul class="space-y-3 py-6 flex-grow">
+          {plan.features.map((feat) => (
+            <li class="flex items-start gap-2.5 text-sm text-ink-secondary leading-snug">
+              <svg
+                class="w-4 h-4 text-accent shrink-0 mt-0.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>{feat}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="/contacto"
+          class={`w-full py-3 px-4 rounded-xl text-sm font-semibold text-center transition-colors ${
+            plan.highlighted
+              ? 'bg-accent hover:bg-accent-hover text-accent-fg btn-primary-specular'
+              : 'bg-bg-subtle hover:bg-hairline text-ink-primary border border-hairline'
+          }`}
+        >
+          {plan.cta}
+        </a>
+      </div>
+    ))}
+  </div>
 </section>

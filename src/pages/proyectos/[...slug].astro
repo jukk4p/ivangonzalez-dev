@@ -2,7 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import Navbar from '@/components/layout/Navbar.astro';
 import Footer from '@/components/layout/Footer.astro';
-import Reveal from '@/components/ui/Reveal';
+import ProjectVisual from '@/components/sections/ProjectVisual.astro';
 import { projects } from '../../data/projects';
 
 export const prerender = true;
@@ -15,92 +15,346 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const project = Astro.props.project || projects.find(p => p.slug === slug);
+const currentIndex = projects.findIndex((p) => p.slug === slug);
+const project = Astro.props.project || projects[currentIndex];
 
 if (!project) {
   return Astro.redirect('/404');
 }
+
+const nextProject = projects[(currentIndex + 1) % projects.length];
+const badgeClass =
+  project.kind === 'client'
+    ? 'bg-[var(--status-ok)]/15 text-[var(--status-ok)] border border-[var(--status-ok)]/25'
+    : project.kind === 'own'
+      ? 'bg-accent-soft text-accent'
+      : 'bg-bg-subtle text-ink-secondary';
+
+let hostname = 'ivangonzalez.cloud';
+if (project.liveUrl) {
+  try {
+    hostname = new URL(project.liveUrl).hostname.replace(/^www\./, '');
+  } catch {
+    hostname = 'ivangonzalez.cloud';
+  }
+}
+
+const gallery = project.gallery || [];
+const vengaqrLines =
+  project.slug === 'vengaqr'
+    ? ['venta-nuevo-trompeta', 'boda-gloria-y-jose']
+        .map((s) => projects.find((p) => p.slug === s))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    : [];
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": project.title,
   "description": project.description,
-  "applicationCategory": project.category === 'web' ? 'WebApplication' : 'MobileApplication',
-  "operatingSystem": "Web, Android, iOS"
+  "applicationCategory": "WebApplication",
+  "operatingSystem": "Web, Android, iOS",
 };
 ---
 
-<Layout title={`${project.title} | Proyecto de Iván González`} description={project.description} schema={schema}>
-  <main class="relative min-h-screen">
-    <Navbar />
-    
-    <section class="pt-40 pb-20 container mx-auto px-4 max-w-4xl">
-      <Reveal client:load>
-        <div class="mb-12">
-          <span class="text-accent font-space-mono text-sm uppercase tracking-widest mb-4 block">
-            Proyecto / {project.category}
+<Layout title={`${project.title}`} description={project.description} schema={schema}>
+  <Navbar />
+  <main class="flex-1">
+    <article class="max-w-[980px] mx-auto px-5 sm:px-8 pt-10 pb-16 md:pt-14 md:pb-24">
+      <a
+        href="/proyectos"
+        class="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-accent transition-colors mb-8"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Volver a proyectos</span>
+      </a>
+
+      <header class="space-y-5 mb-10">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <span class={`font-mono text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
+            {project.kindLabel}
           </span>
-          <h1 class="text-4xl md:text-7xl font-display font-bold text-white mb-8">
-            {project.title}
-          </h1>
-          <p class="text-xl md:text-2xl text-text-muted leading-relaxed">
-            {project.longDescription}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-          <div>
-            <h3 class="text-white font-bold text-xl mb-6 flex items-center gap-2">
-              <span class="w-8 h-[1px] bg-accent"></span> Tecnologías
-            </h3>
-            <div class="flex flex-wrap gap-2 text-sm">
-              {project.tech.map(t => (
-                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-text-muted">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 class="text-white font-bold text-xl mb-6 flex items-center gap-2">
-              <span class="w-8 h-[1px] bg-accent"></span> Características
-            </h3>
-            <ul class="space-y-3">
-              {project.features.map(f => (
-                <li class="text-text-muted flex items-start gap-3 text-sm">
-                  <span class="text-accent mt-1">▹</span> {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-6 pt-10 border-t border-white/5">
+          {project.underBrand && (
+            <a
+              href={project.underBrand.href}
+              class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-accent bg-accent-soft/80 border border-accent/20 px-2.5 py-0.5 rounded-full hover:bg-accent-soft transition-colors"
+            >
+              <span>Parte de {project.underBrand.name} · {project.underBrand.line}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          )}
+          {project.year && <span class="font-mono text-ink-muted">{project.year}</span>}
           {project.liveUrl && (
-            <a 
+            <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-8 py-4 bg-accent text-bg-deep font-bold uppercase tracking-wider rounded-xl hover:bg-accent-hover transition-all text-center whitespace-nowrap"
+              class="font-mono text-ink-muted hover:text-accent transition-colors"
             >
-              Ver Proyecto en Vivo
+              {hostname} <span aria-hidden="true">↗</span>
             </a>
           )}
-          <a 
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-wider rounded-xl hover:bg-white/10 transition-all text-center whitespace-nowrap"
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink-primary">
+          {project.title}
+        </h1>
+
+        <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl">
+          {project.longDescription}
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-hover text-accent-fg rounded-xl text-sm font-semibold transition-colors btn-primary-specular"
+            >
+              <span>Visitar web</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </header>
+
+      <div class="mb-12">
+        {gallery.length > 0 ? (
+          <div class="space-y-4">
+            <div
+              class="flex flex-wrap items-center gap-1.5 p-1 bg-bg-subtle border border-hairline rounded-xl w-fit"
+              role="tablist"
+              aria-label={`Capturas de ${project.title}`}
+            >
+              {gallery.map((item, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  data-case-tab={idx}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  class={`case-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    idx === 0
+                      ? 'bg-accent text-accent-fg shadow-sm'
+                      : 'text-ink-muted hover:text-ink-primary'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <div class="bg-bg-recessed border border-hairline rounded-xl p-2.5 sm:p-4 browser-frame">
+              <div class="flex items-center justify-between gap-3 px-1 pb-2.5">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-hairline-strong"></span>
+                </div>
+                <span class="font-mono text-[10px] text-ink-muted truncate">{hostname}</span>
+              </div>
+
+              <div class="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-hairline bg-bg-surface">
+                {gallery.map((item, idx) => (
+                  <div
+                    data-case-panel={idx}
+                    class={`case-panel absolute inset-0 transition-opacity duration-300 ${
+                      idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'
+                    }`}
+                  >
+                    {item.dark ? (
+                      <>
+                        <img
+                          src={item.light}
+                          alt={`${project.title} — ${item.label} (claro)`}
+                          width="1280"
+                          height="800"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          class="theme-img-light w-full h-full object-cover object-top"
+                        />
+                        <img
+                          src={item.dark}
+                          alt={`${project.title} — ${item.label} (oscuro)`}
+                          width="1280"
+                          height="800"
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          class="theme-img-dark w-full h-full object-cover object-top"
+                        />
+                      </>
+                    ) : (
+                      <img
+                        src={item.light}
+                        alt={`${project.title} — ${item.label}`}
+                        width="1280"
+                        height="800"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        class="w-full h-full object-cover object-top"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {gallery[0]?.caption && (
+              <p id="case-stage-caption" class="text-xs text-ink-muted leading-relaxed px-1">
+                {gallery[0].caption}
+              </p>
+            )}
+          </div>
+        ) : (
+          <ProjectVisual
+            image={project.image}
+            darkImage={project.darkImage}
+            liveUrl={project.liveUrl}
+            title={project.title}
+            tech={project.tech}
+            priority={true}
+          />
+        )}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 py-10 border-y border-hairline">
+        <div class="md:col-span-5 space-y-4">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Tecnologías</h2>
+          <div class="flex flex-wrap gap-2">
+            {project.tech.map((t: string) => (
+              <span class="font-mono text-xs text-ink-secondary bg-bg-subtle px-3 py-1.5 rounded-lg">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Qué incluye</h2>
+          <ul class="space-y-3">
+            {project.features.map((f: string) => (
+              <li class="flex items-start gap-2.5 text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                <svg class="w-4 h-4 text-accent shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {vengaqrLines.length > 0 && (
+        <section class="py-10 border-b border-hairline">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent mb-2">Ecosistema</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-ink-primary mb-6">
+            Dos líneas bajo VengaQR
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {vengaqrLines.map((child) => (
+              <a
+                href={`/proyectos/${child.slug}`}
+                class="group bg-bg-surface border border-hairline hover:border-hairline-strong rounded-2xl p-4 sm:p-5 card-elevated flex flex-col gap-4 transition-colors"
+              >
+                {child.image && (
+                  <div class="bg-bg-recessed border border-hairline rounded-xl p-2 overflow-hidden browser-frame">
+                    <div class="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-hairline/70 bg-bg-surface">
+                      {child.darkImage ? (
+                        <>
+                          <img
+                            src={child.image}
+                            alt={`${child.title} (modo claro)`}
+                            width="1280"
+                            height="800"
+                            loading="lazy"
+                            class="theme-img-light w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                          <img
+                            src={child.darkImage}
+                            alt={`${child.title} (modo oscuro)`}
+                            width="1280"
+                            height="800"
+                            loading="lazy"
+                            class="theme-img-dark w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          />
+                        </>
+                      ) : (
+                        <img
+                          src={child.image}
+                          alt={child.title}
+                          width="1280"
+                          height="800"
+                          loading="lazy"
+                          class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
+                <div class="space-y-1.5 px-1">
+                  {child.underBrand && (
+                    <span class="inline-block font-mono text-[10px] uppercase tracking-wider font-semibold text-accent bg-accent-soft px-2.5 py-0.5 rounded-full">
+                      {child.underBrand.name} · {child.underBrand.line}
+                    </span>
+                  )}
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-ink-primary group-hover:text-accent transition-colors">
+                    {child.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                    {child.subtitle}
+                  </p>
+                  <p class="pt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    <span>Ver caso</span>
+                    <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {nextProject && nextProject.slug !== project.slug && (
+        <div class="pt-10">
+          <p class="text-xs font-medium text-ink-muted mb-1">Siguiente proyecto</p>
+          <a
+            href={`/proyectos/${nextProject.slug}`}
+            class="font-display text-2xl sm:text-3xl font-bold text-ink-primary hover:text-accent transition-colors inline-flex items-center gap-2 group"
           >
-            Ver Código fuente
+            <span>{nextProject.title}</span>
+            <span class="text-xl transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
           </a>
         </div>
-      </Reveal>
-    </section>
-
-    <Footer />
+      )}
+    </article>
   </main>
-
+  <Footer />
 </Layout>
+
+{gallery.length > 0 && (
+  <script is:inline define:vars={{ captions: gallery.map((g) => g.caption || '') }}>
+    const tabs = document.querySelectorAll('.case-tab-btn');
+    const panels = document.querySelectorAll('.case-panel');
+    const capEl = document.getElementById('case-stage-caption');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-case-tab') || 0);
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('bg-accent', active);
+          t.classList.toggle('text-accent-fg', active);
+          t.classList.toggle('shadow-sm', active);
+          t.classList.toggle('text-ink-muted', !active);
+        });
+        panels.forEach((p, i) => {
+          const active = i === idx;
+          p.classList.toggle('opacity-100', active);
+          p.classList.toggle('z-10', active);
+          p.classList.toggle('opacity-0', !active);
+          p.classList.toggle('pointer-events-none', !active);
+          p.classList.toggle('z-0', !active);
+        });
+        if (capEl && captions[idx]) capEl.textContent = captions[idx];
+      });
+    });
+  </script>
+)}

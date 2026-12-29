@@ -1,100 +1,118 @@
-import type { FormattedRepo } from '@/types/github';
+import type { Project } from '@/data/projects';
 
+const getHostname = (url?: string) => {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+};
 
-export default function ProjectCard({ repo }: { repo: FormattedRepo }) {
+export default function ProjectCard({ project }: { project: Project }) {
+  const visibleTopics = project.tech.slice(0, 4);
+  const hostname = getHostname(project.liveUrl);
+
   return (
-    <div className="group relative bg-bg-card rounded-2xl p-8 border border-white/5 transition-all duration-500 hover:-translate-y-2 hover:border-accent/50 h-full flex flex-col">
-      {/* Background Glow Effect */}
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl pointer-events-none"></div>
-
-      <div className="relative z-10 flex flex-col h-full">
-        <div className="flex justify-between items-center mb-6">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
-            <span className="text-[10px] font-space-mono uppercase tracking-widest text-mint">
-              {repo.language}
-            </span>
+    <article className="group bg-bg-surface border border-hairline hover:border-hairline-strong rounded-2xl p-5 sm:p-6 card-elevated flex flex-col h-full">
+      {project.image && (
+        <div className="bg-bg-recessed border border-hairline rounded-xl p-2 mb-5 overflow-hidden browser-frame">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-hairline/70 bg-bg-surface">
+            {project.darkImage ? (
+              <>
+                <img
+                  src={project.image}
+                  alt={`Captura real de ${project.title} (modo claro)`}
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  className="theme-img-light w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <img
+                  src={project.darkImage}
+                  alt={`Captura real de ${project.title} (modo oscuro)`}
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  className="theme-img-dark w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </>
+            ) : (
+              <img
+                src={project.image}
+                alt={`Captura real de ${project.title}`}
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            )}
           </div>
-          <div className="flex items-center gap-1 text-[10px] font-space-mono text-text-muted" aria-label={`${repo.stars} estrellas en GitHub`}>
-            <svg className="w-3 h-3 text-yellow-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-            </svg>
-            <span>{repo.stars}</span>
-          </div>
-
         </div>
+      )}
 
-        <h3 className="text-2xl font-display font-bold mb-4 group-hover:text-white transition-colors text-white">
-          {repo.title}
-        </h3>
-        
-        <p className="text-text-muted text-sm leading-relaxed mb-8 line-clamp-4 flex-grow">
-          {repo.desc}
-        </p>
-        
-        <div className="mt-auto">
-          <div className="flex flex-wrap gap-2 mb-8">
-            {repo.topics.map(topic => (
-                <span key={topic} className="text-[9px] font-bold uppercase tracking-tighter bg-white/5 border border-white/10 px-2 py-1 rounded text-text-muted hover:text-accent hover:border-accent/50 transition-all cursor-default">
-                  {topic}
-                </span>
+      <div className="flex items-center justify-between gap-3 mb-2.5 text-xs">
+        <span className="font-mono text-ink-muted truncate">{hostname || 'Demo interna'}</span>
+        <span
+          className={`font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-semibold shrink-0 ${
+            project.kind === 'client'
+              ? 'bg-[var(--status-ok)]/15 text-[var(--status-ok)] border border-[var(--status-ok)]/25'
+              : project.kind === 'own'
+                ? 'bg-accent-soft text-accent'
+                : project.underBrand
+                  ? 'bg-accent-soft/80 text-accent border border-accent/20'
+                  : 'bg-bg-subtle text-ink-secondary'
+          }`}
+        >
+          {project.underBrand
+            ? `${project.underBrand.name} · ${project.underBrand.line}`
+            : project.kindLabel}
+        </span>
+      </div>
+
+      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-snug text-ink-primary group-hover:text-accent transition-colors mb-2">
+        <a href={`/proyectos/${project.slug}`}>{project.title}</a>
+      </h3>
+
+      <p className="text-sm text-ink-secondary leading-relaxed mb-5 flex-grow line-clamp-3">
+        {project.description}
+      </p>
+
+      <div className="mt-auto space-y-4">
+        {visibleTopics.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {visibleTopics.map((topic) => (
+              <span
+                key={topic}
+                className="font-mono text-[11px] text-ink-secondary bg-bg-subtle px-2.5 py-1 rounded-md"
+              >
+                {topic}
+              </span>
             ))}
           </div>
+        )}
 
-          <div className="flex items-center gap-4">
-            {repo.slug ? (
-               <a 
-                href={`/proyectos/${repo.slug}`}
-                className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-accent text-bg-deep px-3 py-2 rounded-lg hover:bg-accent-hover transition-all duration-300"
-              >
-                <span>Ver Detalles</span>
-              </a>
-            ) : repo.liveUrl && (
-              <a 
-                href={repo.liveUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-accent/10 border border-accent/50 text-accent px-3 py-2 rounded-lg hover:bg-accent hover:text-bg-deep transition-all duration-300"
-              >
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-                <span>Ver Web</span>
-              </a>
-            )}
-            {!repo.slug && (
-              <a 
-                href={repo.url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-text-muted hover:text-white transition-colors"
-              >
-                <span>GitHub</span>
-                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-            )}
-          </div>
+        <div className="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-sm">
+          <a
+            href={`/proyectos/${project.slug}`}
+            className="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-hover transition-colors"
+          >
+            <span>Ver proyecto</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink-primary transition-colors"
+            >
+              <span>Visitar web</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
-    </div>
-  );
-}
-
-export function ProjectCardSkeleton() {
-  return (
-    <div className="bg-bg-card rounded-xl overflow-hidden border border-white/5 h-[350px] animate-pulse">
-      <div className="p-8 h-full flex flex-col">
-        <div className="w-1/4 h-3 bg-white/10 rounded mb-6"></div>
-        <div className="w-3/4 h-8 bg-white/10 rounded mb-4"></div>
-        <div className="w-full h-4 bg-white/5 rounded mb-2"></div>
-        <div className="w-full h-4 bg-white/5 rounded mb-6"></div>
-        <div className="mt-auto flex gap-2">
-          <div className="w-16 h-8 bg-white/5 rounded"></div>
-          <div className="w-16 h-8 bg-white/5 rounded"></div>
-        </div>
-      </div>
-    </div>
+    </article>
   );
 }
